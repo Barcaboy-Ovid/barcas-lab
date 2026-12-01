@@ -27,6 +27,16 @@
       ],
       "media": [
         {
+          "kind": "video",
+          "src": "sir-walkthrough.mp4",
+          "webm": "sir-walkthrough.webm",
+          "poster": "sir-walkthrough-poster.webp",
+          "width": 960,
+          "height": 600,
+          "alt": "Screen recording of the Severe Injury Intelligence dashboard moving through its overview, priority matrix, state heatmap, time and sector views.",
+          "caption": "Walkthrough of the public dashboard: overview, priority matrix, geography, time and sector views (public OSHA severe injury reports, 2015–2024)."
+        },
+        {
           "kind": "image",
           "src": "sir-overview.webp",
           "srcSmall": "sir-overview-640.webp",
@@ -268,19 +278,19 @@
         {
           "kind": "image",
           "src": "head-injury-sector-figure.webp",
-          "width": 1200,
-          "height": 472,
-          "alt": "Bar charts of severe head-injury reports by construction sector, with workforce-relative comparisons.",
-          "caption": "Sector priorities. Figure from Ovid, Albert and Alsharef (2026), Buildings 16(20), 4137, CC BY 4.0.",
+          "width": 1600,
+          "height": 628,
+          "alt": "Two bar charts. Left: severe head-injury reports for fifteen construction sectors, coded C-01 to C-15, against the equal-share expectation of 99 reports. Right: standardized residuals, with three sectors well above the threshold.",
+          "caption": "Reported head-injury counts by sector and equal-share residuals. Figure 3 from Ovid, Albert and Alsharef (2026), Buildings 16(20), 4137, doi:10.3390/buildings16204137, CC BY 4.0.",
           "srcSmall": "head-injury-sector-figure-640.webp"
         },
         {
           "kind": "image",
           "src": "head-injury-workforce-figure.webp",
-          "width": 1200,
-          "height": 472,
-          "alt": "Charts comparing observed and expected head-injury reports by workforce group.",
-          "caption": "Workforce-relative comparison. Buildings (2026), CC BY 4.0.",
+          "width": 1600,
+          "height": 628,
+          "alt": "Two bar charts. Left: workforce-benchmarked standardized residuals for fifteen construction sectors. Right: observed and workforce-expected head-injury report counts by sector.",
+          "caption": "Workforce-benchmarked residuals and observed versus expected counts. Figure 4 from Ovid, Albert and Alsharef (2026), Buildings 16(20), 4137, doi:10.3390/buildings16204137, CC BY 4.0.",
           "srcSmall": "head-injury-workforce-figure-640.webp"
         }
       ]

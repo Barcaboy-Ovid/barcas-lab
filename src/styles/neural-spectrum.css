@@ -18,7 +18,7 @@ html[data-theme] body {
   --font-serif: var(--font-sans);
   --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
   --radius: 12px;
-  --t-label: 12.5px; --t-small: 14px; --t-body: 16.5px; --t-lede: 18px;
+  --t-label: 13px; --t-small: 14px; --t-body: 16.5px; --t-lede: 18px;
   font-size: var(--t-body); line-height: 1.62;
 
   /* ---- DARK (default) ---- */
@@ -101,7 +101,7 @@ html[data-theme] :is(.kicker, .label, .hero-eyebrow, .pg-head, .pg-flag, .pg-ana
   .pg-links a, .pg-work li > span:last-child small, .legend, .readout, .concept-chip, .chapter-ticks button, .program-ticks button,
   .pub-category, .pub-doi, .pub-count, .pub-foot, .pub-filter button, .pub-program, .pub-group-title, .footer-end, .brand-sub,
   .header-contact, .station-card header, .station-card dt, .text-links a, .program-index a b, .program-index a small,
-  .tag3d, .tag3d .tag-body small, .tag3d.program button small) { font-size: 12px; }
+  .tag3d, .tag3d .tag-body small, .tag3d.program button small) { font-size: 13px; }
 html[data-theme] .kicker { color: var(--accent); letter-spacing: .16em; }
 html[data-theme] .kicker::before { width: 26px; background: var(--ns-spectrum); height: 2px; }
 
@@ -123,7 +123,7 @@ html[data-theme] .stage::before {
 }
 html[data-theme] :is(.concept-chip, .readout, .legend) { border-radius: 10px; }
 html[data-theme] .readout { padding: 8px 12px; background: var(--glass); border: 1px solid var(--line); text-shadow: none; line-height: 1.6; }
-html[data-theme] .legend { padding: 8px 12px; background: var(--glass); border: 1px solid var(--line); }
+html[data-theme] .legend { max-width: 560px; padding: 8px 12px; background: var(--glass); border: 1px solid var(--line); }
 html[data-theme] .concept-chip { padding: 8px 12px; }
 html[data-theme] .concept-chip::before { border-color: var(--signal); border-radius: 50%; transform: none; }
 html[data-theme] :is(.program-ticks, .chapter-ticks) { border-radius: 999px; padding: 4px 6px; }
@@ -560,7 +560,7 @@ html[data-theme] :is(.footer-grid, .footer-end) { color: var(--muted); }
     -webkit-overflow-scrolling: touch;
   }
   html[data-theme] :is(.program-ticks, .project-ticks)::-webkit-scrollbar { display: none; }
-  html[data-theme] :is(.program-ticks, .project-ticks) button { flex: none; min-height: 40px; padding-inline: 11px; font-size: 12px; }
+  html[data-theme] :is(.program-ticks, .project-ticks) button { flex: none; min-height: 40px; padding-inline: 11px; font-size: 13px; }
   html[data-theme] .program-ticks button.is-inc { margin-left: 2px; }
   html[data-theme] #architecture .ladder { grid-template-columns: minmax(0, 1fr); }
   html[data-theme] .pub-row { padding: 18px 16px; border-radius: 14px; }
@@ -607,7 +607,7 @@ html[data-theme] .pj-media { margin: 18px 0 4px; border: 1px solid var(--line-st
 html[data-theme] .pj-media img, html[data-theme] .pj-media video { display: block; width: 100%; height: auto; background: var(--surface-3); }
 html[data-theme] .pj-media figcaption { padding: 9px 12px 10px; font: 400 12px/1.5 var(--font-mono); color: var(--muted); border-top: 1px solid var(--line); }
 html[data-theme] .st-project { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 14px 0 4px; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 10px; }
-html[data-theme] .st-project .label { flex-basis: 100%; font: 400 11.5px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+html[data-theme] .st-project .label { flex-basis: 100%; font: 400 12.5px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 html[data-theme] .st-project a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
 html[data-theme] .st-project a b { font: 600 12.5px var(--font-mono); color: var(--muted); margin-right: 4px; }
 html[data-theme] .dir-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 22px; align-items: start; }
@@ -665,3 +665,7 @@ html[data-theme] .pc-more[open] summary { margin-bottom: 10px; }
 @media (prefers-reduced-motion: reduce) { html[data-theme] .pc-compact .pc-thumb img { transition: none; } html[data-theme] .pc-compact:hover .pc-thumb img { transform: none; } }
 /* 2026-12-01: keep the headline legible where brain particles pass behind it (desktop). */
 @media (min-width: 861px) { html[data-theme] .hero h1 > span.line { text-shadow: 0 0 18px var(--scene-bg), 0 0 6px var(--scene-bg); } }
+
+/* ---------- About: authentic portrait in the researcher record (hybrid, 1 Dec 2026) ---------- */
+html[data-theme] .station-card .about-portrait { margin: 0; border-bottom: 1px solid var(--line); }
+html[data-theme] .station-card .about-portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 22%; }

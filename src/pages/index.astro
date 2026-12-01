@@ -178,7 +178,6 @@ const pauseIcons ='<svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><
               <button type="button" data-program-goto={p.id} class={p.exploratory ? 'is-inc' : ''} style={`--pcr:${p.color}`} aria-label={`${p.tag}: ${p.name}, ${p.region}${p.exploratory ? ' (exploratory)' : ''}`}><i aria-hidden="true"></i>{p.tag}</button>
             ))}
           </nav>
-          <div class="readout webgl-only" aria-hidden="true"></div>
           <div class="legend" aria-hidden="true"><span><i class="lg-region"></i>Region = research program</span><span><i class="lg-arc"></i>Arc = shared work</span><span><i class="lg-inc"></i>Incubator (exploratory)</span></div>
         </div>
 
@@ -211,7 +210,7 @@ const pauseIcons ='<svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><
           <div>
             <span class="kicker">02 — Research vision</span>
             <h2 id="programs-heading">Seven programs.<br /><em>One research mind.</em></h2>
-            <p class="lede">The brain shows what BARCAS studies and why. A research program is a long-term scientific direction. Each region stands for one program, and the arcs show where programs share methods, data or projects. It is a map of how the questions connect, not a neurological model and not a claim of brain-inspired computation.</p>
+            <p class="lede">Each region of the brain is one long-term research program; arcs mark programs that share methods, data or projects. It is a diagram of connections, not a neurological model.</p>
             <ol class="program-index" aria-label="Research programs">
               {programView.map((p) => (
                 <li class={p.exploratory ? 'is-inc' : ''}><a href={`#program-${p.id}`} style={`--pcr:${p.color}`}><i aria-hidden="true"></i><b>{p.tag}</b><span>{p.name}</span><small>{p.region}</small></a></li>
@@ -237,14 +236,14 @@ const pauseIcons ='<svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><
               )}
               {!p.exploratory && (
                 <div class="pg-block">
-                  <span class="label">Published scientific evidence</span>
+                  <span class="label">Publications</span>
                   {p.records.length > 0 ? (
                     <ul class="ch-work pg-work">
                       {p.records.map((r) => (
-                        <li><span class="status" data-s="Published">Published</span><span><a href={`#paper-${r.id}`}>{r.title}</a><small>{r.venue} · {r.year} · <a href={r.url} target="_blank" rel="noopener noreferrer" aria-label={`DOI for ${r.title} (opens in a new tab)`}>doi ↗</a></small></span></li>
+                        <li><span><a href={`#paper-${r.id}`}>{r.title}</a><small>{r.venue} · {r.year} · <a href={r.url} target="_blank" rel="noopener noreferrer" aria-label={`DOI for ${r.title} (opens in a new tab)`}>doi ↗</a></small></span></li>
                       ))}
                     </ul>
-                  ) : <p class="pg-none">No publication on record yet. This program is a research direction.</p>}
+                  ) : <p class="pg-none">No publications yet.</p>}
                 </div>
               )}
 
@@ -339,11 +338,6 @@ const pauseIcons ='<svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><
             </tbody>
           </table>
         </div>}
-
-        <div class="model-extras reveal">
-          <p><b>Arcs are shared work.</b> Where two programs share methods, data or projects, a pulse of light travels between their regions on the brain above.</p>
-          <p><b>The Idea Incubator holds early ideas.</b> Early ideas are developed there until they are mature enough to join a program.</p>
-        </div>
       </div>
     </section>
 
@@ -382,7 +376,7 @@ const pauseIcons ='<svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><
           <div>
             <span class="kicker">03 — Research projects</span>
             <h2 id="projects-heading">Research projects.<br /><em>One construction site.</em></h2>
-            <p class="lede">The brain shows what BARCAS studies. The site shows where that research meets construction work: {word(stationView.length).toLowerCase()} stations, each a setting where people, machines and information interact, with the projects that study it. Select a station to move in and look around.</p>
+            <p class="lede">The site shows where the research meets construction work: {word(stationView.length).toLowerCase()} stations where people, machines and information interact, and the projects that study each one. Select a station to move in.</p>
             <details class="station-selector"><summary>Explore the five stations</summary><ol class="program-index project-index station-index" aria-label="Project stations">
               {stationView.map((s) => (
                 <li><a href={`#station-${s.id}`}><b>{s.num}</b><span>{s.title}</span><small>{s.programs.map((g) => g.tag).join(' · ')}</small></a></li>
@@ -393,7 +387,6 @@ const pauseIcons ='<svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><
             <div class="twin-key">
               <span class="label">Color key for the illustration</span>
               <ul>{twinKey.map(([token, name]) => <li style={`--kc:var(--scene-${token})`}><i aria-hidden="true"></i>{name}</li>)}</ul>
-              <p>Colors group what is drawn by research theme.</p>
             </div>
           </div>
         </section>
@@ -427,7 +420,7 @@ const pauseIcons ='<svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><
         <div class="container">
           <div class="section-head reveal">
             <div><span class="kicker">03 — Project directory</span><h2 id="directory-heading">The projects,<br /><em>in detail.</em></h2></div>
-            <p>Research software, simulations and published studies: the problem each one addresses, how it works and what it contributes.</p>
+            <p>Research software, simulations and published studies. Each project has its own page.</p>
           </div>
           <div class="dir-cards">
             {directoryOnly.map((p) => (
@@ -488,7 +481,7 @@ const pauseIcons ='<svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><
       <div class="container">
         <div class="section-head reveal">
           <div><span class="kicker">05 — Scientific evidence</span><h2 id="pub-heading">Research with<br /><em>a paper trail.</em></h2></div>
-          <p>{published.length} peer-reviewed publications: {counts['journal-article']} journal articles and {counts['conference-paper']} conference papers. Each record links to the publisher and to the research programs it informs. </p>
+          <p>{counts['journal-article']} journal articles and {counts['conference-paper']} conference papers, each linked to its publisher and to the research programs it informs.</p>
         </div>
 
         <div class="pub-tools js-only" id="pub-tools">
@@ -537,14 +530,13 @@ const pauseIcons ='<svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><
                     <div><dt>Program</dt><dd>{r.progs.length > 0 ? r.progs.map((g) => <a class="pub-prog" href={`#program-${g.id}`} style={`--pcr:${g.color}`} aria-label={`Program ${g.tag}: ${g.name}`}>{g.tag}</a>) : <span>Not assigned to a program</span>}</dd></div>
                   </dl>
                 </div>
-                <span class="status" data-s="Published">Published</span>
                 <span class="pub-arrow" aria-hidden="true">↗</span>
               </li>
             ))}
           </ol>
         </div>
         <p class="pub-empty" id="pub-empty" hidden>No records match these filters.</p>
-        <div class="pub-foot"><a href="https://barcaboy-ovid.github.io/#publications">Researcher's full profile ↗</a><span>Each record links to its publisher by DOI</span></div>
+        <div class="pub-foot"><a href="https://barcaboy-ovid.github.io/#publications">Researcher's full profile ↗</a></div>
       </div>
     </section>
 
@@ -553,11 +545,7 @@ const pauseIcons ='<svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><
       <div class="container about">
         <div class="station-card reveal">
           <header><span>Researcher record</span><b>BARCAS / 001</b></header>
-          <svg viewBox="0 0 440 200" fill="none" aria-hidden="true">
-            <g stroke="currentColor" stroke-width="1" opacity=".9"><circle cx="220" cy="78" r="26"/><circle cx="220" cy="78" r="44" stroke-dasharray="2 5" opacity=".6"/><path d="M220 24v20M220 112v14M166 78h20M254 78h20"/><path d="M220 104 186 190M220 104l34 86M220 104v86" opacity=".7"/></g>
-            <g stroke="currentColor" stroke-width=".6" opacity=".35"><path d="M20 160h400M20 176h400" stroke-dasharray="1 6"/><path d="M60 30a160 160 0 0 1 320 0" stroke-dasharray="3 6"/></g>
-            <rect x="216" y="74" width="8" height="8" transform="rotate(45 220 78)" fill="currentColor"/>
-          </svg>
+          <figure class="about-portrait"><img src={`${base}media/anto-ovid.jpg`} alt="Portrait of Anto Ovid" width="880" height="880" loading="lazy" decoding="async" /></figure>
           <dl>
             <div><dt>Researcher</dt><dd>{me.name}</dd></div>
             <div><dt>Role</dt><dd>{me.role}</dd></div>
@@ -577,8 +565,7 @@ const pauseIcons ='<svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><
         <div class="about-text reveal">
           <span class="kicker">06 — About and collaboration</span>
           <h2 id="about-heading">Built by a researcher.<br /><em>Open to collaborators.</em></h2>
-          <p>BARCAS is the independent research vision of <strong>{me.name}</strong>, a PhD researcher in Civil Engineering at North Carolina State University working on construction safety and human-centered intelligent systems.</p>
-          <p>BARCAS describes the research group this work is building toward. It is not an institutional laboratory.</p>
+          <p>BARCAS is the independent research vision of <strong>{me.name}</strong>, a PhD researcher in Civil Engineering at North Carolina State University. It describes the research group this work is building toward; it is not an institutional laboratory.</p>
           <div class="collab">
             <span class="label">Conversations that would help</span>
             <ul class="pg-dirs">
