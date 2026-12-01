@@ -1,0 +1,82 @@
+---
+// Individual project page: one research project with its full media set, built from the same public dataset as the home page.
+import '../../styles/site.css';
+import '../../styles/research.css';
+import '../../styles/neural-spectrum.css';
+import ProjectFields from '../../components/ProjectFields.astro';
+import { projects, MATURITY_LABEL, programsForProject } from '../../data/index.js';
+
+export function getStaticPaths() {
+  return projects.map((p, i) => ({ params: { id: p.id }, props: { project: p, num: `P${String(i + 1).padStart(2, '0')}`, prev: projects[i - 1] ?? null, next: projects[i + 1] ?? null } }));
+}
+const { project, num, prev, next } = Astro.props;
+const rawBase = import.meta.env.BASE_URL;
+const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
+const progs = programsForProject(project.id);
+const lead = project.media?.[0];
+const pageUrl = `https://barcaboy-ovid.github.io${base}projects/${project.id}/`;
+---
+<!doctype html>
+<html lang="en" class="no-js" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark light" />
+  <title>{project.name} · BARCAS</title>
+  <meta name="description" content={`${project.name}: ${project.problem}`} />
+  <meta property="og:title" content={`${project.name} · BARCAS`} />
+  <meta property="og:description" content={project.question} />
+  {lead?.kind === 'image' && <meta property="og:image" content={`https://barcaboy-ovid.github.io${base}media/${lead.src}`} />}
+  <meta property="og:url" content={pageUrl} />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content={lead?.kind === 'image' ? 'summary_large_image' : 'summary'} />
+  <link rel="canonical" href={pageUrl} />
+  <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'WebPage', name: project.name, url: pageUrl,
+    description: project.question,
+    isPartOf: { '@type': 'WebSite', name: 'BARCAS', url: `https://barcaboy-ovid.github.io${base}` },
+    author: { '@type': 'Person', name: 'Anto Ovid', url: 'https://barcaboy-ovid.github.io/' },
+  })} />
+  <script is:inline>
+    (function () { var d = document.documentElement, t = 'dark'; d.classList.replace('no-js', 'js');
+      try { var s = localStorage.getItem('barcas-theme'); t = s === 'light' || s === 'dark' ? s : 'dark'; } catch (e) {}
+      d.dataset.theme = t; })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body class="project-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="pp-header container">
+    <a class="pp-back" href={`${base}#directory`}>← BARCAS projects</a>
+    <span class="pp-crumb">{num} · <span class="status" data-s={project.maturity}>{MATURITY_LABEL[project.maturity]}</span></span>
+  </header>
+  <main id="main" class="container pp-main">
+    <span class="kicker">{progs.map((p) => p.tag).join(' · ')}</span>
+    <h1 class="pp-title">{project.name}</h1>
+    {project.subtitle && <p class="pp-sub">{project.subtitle}</p>}
+    <div class="pp-grid">
+      <article class="program-card project-card pp-card"><ProjectFields project={project} /></article>
+      {project.media?.length > 1 && (
+        <aside class="pp-more" aria-label="More media">
+          {project.media.slice(1).map((m) => (
+            <figure class="pj-media">
+              {m.kind === 'video'
+                ? <video width={m.width} height={m.height} poster={`${base}media/${m.poster}`} muted loop playsinline preload="none" controls aria-label={m.alt}>{m.webm && <source src={`${base}media/${m.webm}`} type="video/webm" />}<source src={`${base}media/${m.src}`} type="video/mp4" /></video>
+                : <img src={`${base}media/${m.src}`} width={m.width} height={m.height} alt={m.alt} loading="lazy" decoding="async" />}
+              <figcaption>{m.caption}</figcaption>
+            </figure>
+          ))}
+        </aside>
+      )}
+    </div>
+    <nav class="pp-nav" aria-label="Other projects">
+      {prev ? <a href={`${base}projects/${prev.id}/`}>‹ {prev.name}</a> : <span></span>}
+      {next ? <a href={`${base}projects/${next.id}/`}>{next.name} ›</a> : <span></span>}
+    </nav>
+  </main>
+  <footer class="container pp-foot"><a href={base}>BARCAS · Building AI and Robotics for Construction Automation and Safety</a></footer>
+</body>
+</html>

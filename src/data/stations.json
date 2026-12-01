@@ -1,0 +1,58 @@
+{
+  "note": "Project stations of the conceptual digital twin (src/scene/twin.js). A station is a PLACE on the invented site that stands for a research context; it is public and carries no project content. `anchor` selects the camera view, emphasis and overlay in the twin. `programs` lists the research programs whose public questions the context illustrates. A project appears at a station only when an owner-approved record in projects.json names the same `anchor`. Do not put project names, results, implementation details or manuscript associations in this file.",
+  "stations": [
+    {
+      "id": "robot-teammate",
+      "anchor": "robot-worker",
+      "short": "Human–Robot Collaboration",
+      "title": "Human–Robot Collaboration",
+      "programs": [
+        "car",
+        "hai"
+      ],
+      "scene": "Exploring how intelligent systems can support safer interactions between construction workers and robots."
+    },
+    {
+      "id": "site-cameras",
+      "anchor": "camera",
+      "short": "Visual Intelligence",
+      "title": "Visual Intelligence",
+      "programs": [
+        "cvi",
+        "car"
+      ],
+      "scene": "Investigating how AI can better understand complex and changing construction environments."
+    },
+    {
+      "id": "equipment-zone",
+      "anchor": "assistant",
+      "short": "Intelligent Safety Training",
+      "title": "Intelligent Safety Training",
+      "programs": [
+        "hai",
+        "cdi"
+      ],
+      "scene": "Developing interactive approaches to construction safety learning and human–AI collaboration."
+    },
+    {
+      "id": "planning-area",
+      "anchor": "office",
+      "short": "Construction Planning Intelligence",
+      "title": "Construction Planning Intelligence",
+      "programs": [
+        "fpi"
+      ],
+      "scene": "Exploring AI-assisted approaches to improving coordination between field activities and construction planning."
+    },
+    {
+      "id": "slab-edge",
+      "anchor": "briefing",
+      "short": "Safety Decision Intelligence",
+      "title": "Safety Decision Intelligence",
+      "programs": [
+        "cdi"
+      ],
+      "scene": "Investigating how AI can support more informed, evidence-based safety decisions before construction work begins."
+    }
+  ]
+}

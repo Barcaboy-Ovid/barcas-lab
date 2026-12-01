@@ -1,0 +1,135 @@
+---
+// Spot the Hazard: a small three.js game. The bundle is built from shared/games/ by build-games.mjs.
+import '../../styles/site.css';
+import '../../styles/research.css';
+import '../../styles/neural-spectrum.css';
+const rawBase = import.meta.env.BASE_URL;
+const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
+const pageUrl = `https://barcaboy-ovid.github.io${base}play/spot-the-hazard/`;
+---
+<!doctype html>
+<html lang="en" class="no-js" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Spot the Hazard · BARCAS</title>
+  <meta name="description" content="A small 3D game: inspect a night-time jobsite and find the five hazards before time runs out." />
+  <meta property="og:title" content="Spot the Hazard · BARCAS" />
+  <meta property="og:description" content="Inspect a cozy night-time jobsite and find the five hazards before time runs out." />
+  <meta property="og:url" content={pageUrl} />
+  <link rel="canonical" href={pageUrl} />
+  <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+  <script is:inline>
+    (function () { var d = document.documentElement, t = 'dark'; d.classList.replace('no-js', 'js');
+      try { var s = localStorage.getItem('barcas-theme'); t = s === 'light' || s === 'dark' ? s : 'dark'; } catch (e) {}
+      d.dataset.theme = t; })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body class="project-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="pp-header container">
+    <a class="pp-back" href={base}>← BARCAS home</a>
+    <span class="g-head-actions">
+      <button type="button" class="g-theme" id="g-theme" aria-label="Switch between dark and light theme">◐ Theme</button>
+      <span class="pp-crumb">Play</span>
+    </span>
+  </header>
+  <main id="main" class="container pp-main">
+    <span class="kicker">A small game</span>
+    <h1 class="pp-title">Spot the Hazard</h1>
+    <p class="pp-sub">It's the night shift on a busy site. Five things here are unsafe, and the rest are being done right. Find the five before the clock runs out.</p>
+
+    <section id="sth" class="g-wrap" aria-label="Spot the Hazard game">
+      <div class="g-hud" aria-hidden="true">
+        <span>Found <b id="sth-found">0/5</b></span>
+        <span class="g-time">Time <b id="sth-time">90</b>s</span>
+        <span>Best <b id="sth-best">0</b></span>
+      </div>
+      <div id="sth-stage" class="g-stage" tabindex="-1"></div>
+      <p id="sth-msg" class="g-msg" hidden></p>
+      <p id="sth-live" class="sr-only" aria-live="polite"></p>
+
+      <div id="sth-intro" class="g-card">
+        <h2>Night-shift inspection</h2>
+        <ul>
+          <li>Click or tap anything that looks <b>unsafe</b>. Drag to look around, scroll or pinch to zoom.</li>
+          <li>Each round, five of the eight spots are hazards. The rest show the safe way to do the job.</li>
+          <li>Checking a safe spot costs 5 seconds. Find all five to get a time bonus.</li>
+        </ul>
+        <button type="button" id="sth-start" class="g-btn">Start inspection</button>
+      </div>
+      <div id="sth-end" class="g-card g-end" hidden>
+        <h2 id="sth-end-title">Site inspected</h2>
+        <p id="sth-end-score" class="g-score"></p>
+        <ol id="sth-end-list" class="g-results"></ol>
+        <button type="button" id="sth-again" class="g-btn">Inspect a new site</button>
+      </div>
+      <div class="g-fallback">This game needs WebGL, which this browser doesn't provide. The rest of the site works normally.</div>
+
+      <nav class="g-spots" aria-label="Inspection spots (keyboard)">
+        <p>Keyboard: Tab through the spots and press Enter to inspect one.</p>
+        <div id="sth-spots"></div>
+      </nav>
+    </section>
+
+    <p class="g-note">This is a light game about common jobsite hazards (falls, struck-by, caught-in and electrical). It is not safety training.</p>
+  </main>
+  <footer class="container pp-foot"><a href={base}>BARCAS · Building AI and Robotics for Construction Automation and Safety</a></footer>
+
+  <script is:inline>
+    document.getElementById('g-theme').addEventListener('click', function () {
+      var d = document.documentElement, t = d.dataset.theme === 'light' ? 'dark' : 'light';
+      d.dataset.theme = t; try { localStorage.setItem('barcas-theme', t); } catch (e) {}
+    });
+  </script>
+  <script type="module" is:inline src={`${base}play/spot-the-hazard.js`}></script>
+  <style is:global>
+    .g-head-actions { display: inline-flex; gap: 1rem; align-items: center; }
+    .g-theme { font: inherit; font-size: .8rem; color: inherit; background: transparent; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: 999px; padding: .35rem .8rem; cursor: pointer; }
+    .g-wrap { position: relative; margin: 2rem 0 1rem; border-radius: 1rem; overflow: hidden; border: 1px solid color-mix(in srgb, currentColor 16%, transparent); }
+    .g-stage { height: min(72vh, 640px); min-height: 380px; outline: none; cursor: grab; }
+    .g-hud { position: absolute; z-index: 2; top: .8rem; left: .8rem; right: .8rem; display: flex; gap: .6rem; flex-wrap: wrap; pointer-events: none; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .8rem; }
+    .g-hud span { background: color-mix(in srgb, var(--bg, #060a15) 72%, transparent); backdrop-filter: blur(6px); border: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: 999px; padding: .35rem .8rem; }
+    .g-hud .g-time[data-low="1"] b { color: #ff6b5a; }
+    .g-msg { position: absolute; z-index: 2; left: .8rem; right: .8rem; bottom: .8rem; margin: 0; max-width: 40rem; padding: .8rem 1rem; border-radius: .8rem; line-height: 1.45; font-size: .92rem;
+      background: color-mix(in srgb, var(--bg, #060a15) 82%, transparent); backdrop-filter: blur(8px); border: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
+    .g-msg[data-kind="found"] { border-color: #6fe07f; }
+    .g-msg[data-kind="safe"] { border-color: #8fa3c7; }
+    .g-msg .cat { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .72rem; opacity: .8; margin-left: .4rem; }
+    .g-card { position: absolute; z-index: 3; inset: 0; margin: auto; width: min(34rem, calc(100% - 2rem)); height: fit-content; max-height: calc(100% - 2rem); overflow: auto; padding: 1.4rem 1.6rem;
+      border-radius: 1rem; background: color-mix(in srgb, var(--bg, #060a15) 88%, transparent); backdrop-filter: blur(10px); border: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
+    .g-wrap .g-card h2 { margin: 0 0 .8rem; font-family: Unbounded, system-ui, sans-serif; font-size: 1.3rem; line-height: 1.25; letter-spacing: 0; }
+    .g-card ul { margin: 0 0 1.2rem; padding-left: 1.1rem; line-height: 1.55; }
+    .g-btn { font: inherit; font-weight: 600; cursor: pointer; border: 0; border-radius: 999px; padding: .7rem 1.3rem; background: #ff9a2e; color: #10131c; }
+    .g-btn:focus-visible, .g-spots button:focus-visible, .g-theme:focus-visible { outline: 2px solid #53e3ff; outline-offset: 3px; }
+    .g-wrap .g-score { font-size: .85rem; font-family: 'JetBrains Mono', ui-monospace, monospace; margin: 0 0 1rem; }
+    .g-results { list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: .55rem; }
+    .g-results li { display: grid; grid-template-columns: 4.6rem 1fr; gap: .7rem; align-items: start; font-size: .9rem; }
+    .g-results small { display: block; opacity: .75; line-height: 1.4; margin-top: .15rem; }
+    .g-results li > span { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .72rem; text-align: center; border-radius: 999px; padding: .2rem .3rem; border: 1px solid currentColor; }
+    .g-results .ok { color: #6fe07f; } .g-results .miss { color: #ff6b5a; } .g-results .neutral { color: #8fa3c7; }
+    .g-fallback { display: none; padding: 2rem; }
+    .no-webgl .g-stage, .no-webgl .g-hud, .no-webgl .g-card, .no-webgl .g-spots { display: none; }
+    .no-webgl .g-fallback { display: block; }
+    /* Keyboard spot list: out of sight until a keyboard user tabs into it. */
+    .g-spots { position: absolute; z-index: 4; left: .8rem; top: 3.4rem; width: min(22rem, calc(100% - 1.6rem)); padding: .8rem; border-radius: .8rem;
+      background: color-mix(in srgb, var(--bg, #060a15) 92%, transparent); border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+      clip-path: inset(50%); opacity: 0; pointer-events: none; }
+    .g-spots:focus-within { clip-path: none; opacity: 1; pointer-events: auto; }
+    .g-spots p { margin: 0 0 .5rem; font-size: .8rem; opacity: .8; }
+    .g-spots button { display: block; width: 100%; text-align: left; font: inherit; font-size: .85rem; color: inherit; background: transparent; border: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: .5rem; padding: .4rem .6rem; margin-top: .3rem; cursor: pointer; }
+    .g-spots button[data-state="found"] { border-color: #6fe07f; }
+    .g-spots button[data-state="safe"] { border-color: #8fa3c7; opacity: .7; }
+    .g-note { font-size: .85rem; opacity: .7; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    [data-theme="light"] .g-btn { background: #ea7a10; color: #fff; }
+    [data-theme="light"] .g-hud span, [data-theme="light"] .g-msg, [data-theme="light"] .g-card, [data-theme="light"] .g-spots { background: color-mix(in srgb, #f8fafc 86%, transparent); }
+    [data-theme="dark"] .g-hud span, [data-theme="dark"] .g-msg, [data-theme="dark"] .g-card, [data-theme="dark"] .g-spots { background: color-mix(in srgb, #060a15 84%, transparent); }
+    @media (max-width: 600px) { .g-stage { height: 68vh; } .g-card { padding: 1rem 1.1rem; } .g-msg { font-size: .85rem; } }
+  </style>
+</body>
+</html>

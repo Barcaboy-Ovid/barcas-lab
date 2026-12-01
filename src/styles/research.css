@@ -1,0 +1,156 @@
+/* =====================================================================
+   BARCAS — research architecture (programs → projects → papers)
+   Structure for the single-narrative page:
+   two stages (brain = research vision, twin = research projects), the bridge between them, the
+   project directory and the relationship links. Colors and type come from the theme tokens in
+   neural-spectrum.css.
+   ===================================================================== */
+
+/* ---------- Shared status: a project in development (no published results) ---------- */
+html[data-theme] .status[data-s='Development'] { color: var(--muted); border-style: dashed; border-color: var(--line-strong); }
+.pg-fn .status { margin: 0; }
+
+/* ---------- 02 Research vision: additions to the program panel ---------- */
+html[data-theme] .pg-block p.pg-plan { margin-top: 10px; font: 400 var(--t-label) var(--font-mono); color: var(--faint); }
+.pj-list, .pj-programs { list-style: none; margin: 0; padding: 0; display: grid; }
+.pj-list li { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.4; }
+.pj-list li:first-child, .pj-programs li:first-child { border-top: 0; padding-top: 2px; }
+.pj-list a, .pj-programs a { display: grid; grid-template-columns: 34px 1fr; gap: 8px; align-items: baseline; }
+.pj-list a b, .pj-programs a b { font: 600 12.5px var(--font-mono); color: var(--muted); }
+.pj-list a span, .pj-programs a span { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; transition: text-decoration-color var(--dur-1); }
+.pj-list a:hover span, .pj-programs a:hover span { text-decoration-color: var(--accent); }
+.pj-programs li { padding: 7px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
+.pj-programs a { grid-template-columns: 10px 44px 1fr; }
+.pj-programs a i { width: 8px; height: 8px; border-radius: 50%; background: var(--pc); align-self: center; }
+html[data-theme] :is(.pg-work, .ch-work) small a { text-decoration: underline; text-underline-offset: 2px; }
+/* Venue lines are instrument readings: never below the label size. */
+html[data-theme] .pg-work li > span:last-child small { font-size: var(--t-label); }
+
+/* ---------- 03 From vision to systems ---------- */
+.ladder { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); }
+.ladder li { position: relative; padding: 26px 28px 28px 0; }
+.ladder li + li { padding-left: 28px; border-left: 1px solid var(--line); }
+.ladder li + li::before { content: '→'; position: absolute; left: -9px; top: 34px; width: 18px; text-align: center; background: var(--bg); font: 400 14px var(--font-mono); color: var(--accent); }
+.ladder-n { display: block; font: 300 clamp(48px, 5.4vw, 76px)/1 var(--font-serif); letter-spacing: -.03em; color: var(--ink); font-variant-numeric: lining-nums; }
+.ladder h3 { margin-top: 12px; font-size: clamp(21px, 1.8vw, 25px); }
+.ladder p { margin-top: 8px; font-size: 15.5px; line-height: 1.55; color: var(--muted); max-width: 30em; }
+.ladder a { display: inline-block; margin-top: 14px; font: 500 var(--t-label) var(--font-mono); color: var(--accent); border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); padding-bottom: 2px; }
+.ladder a:hover { border-color: var(--accent); }
+
+.matrix-wrap { margin-top: clamp(40px, 5vw, 64px); }
+.matrix { width: 100%; border-collapse: collapse; font-size: 15px; }
+.matrix caption { caption-side: top; text-align: left; padding-bottom: 14px; font: 400 var(--t-label) var(--font-mono); color: var(--muted); }
+.matrix th, .matrix td { padding: 0; border-bottom: 1px solid var(--line); font-weight: 400; text-align: left; vertical-align: middle; }
+.matrix thead th { border-bottom: 1px solid var(--line-strong); padding-bottom: 8px; font: 500 var(--t-label) var(--font-mono); color: var(--muted); }
+.matrix .mx-prog { width: 56px; text-align: center; }
+.matrix thead .mx-prog a { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; padding: 4px 2px; color: var(--ink); }
+.matrix thead .mx-prog a::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--pc); }
+.matrix thead .mx-prog abbr { text-decoration: none; }
+.matrix thead .mx-prog a:hover { color: var(--accent); }
+.matrix .mx-project a { display: grid; grid-template-columns: 40px 1fr; gap: 10px; align-items: baseline; padding: 12px 12px 12px 0; }
+.matrix .mx-project a b { font: 500 var(--t-label) var(--font-mono); color: var(--muted); }
+.matrix .mx-project a span { font-family: var(--font-serif); font-size: 18px; line-height: 1.25; }
+.matrix tbody tr:hover { background: linear-gradient(90deg, var(--accent-soft), transparent 80%); }
+.matrix tbody .mx-project a:hover span { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.mx-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--pc); box-shadow: 0 0 0 1px var(--line-strong); }
+.mx-none { display: inline-block; width: 10px; height: 1px; background: var(--line-strong); vertical-align: middle; }
+.matrix .mx-papers { width: 120px; text-align: right; font: 500 14px var(--font-mono); color: var(--ink); }
+.matrix thead .mx-papers { font: 500 var(--t-label) var(--font-mono); color: var(--muted); }
+.mx-dev { font: 400 var(--t-label) var(--font-mono); color: var(--faint); }
+
+/* ---------- 04 Research projects: the twin stage ---------- */
+.project-ticks button { padding: 8px 8px; }
+html[data-theme] .project-index a { grid-template-columns: 40px 1fr auto; }
+html[data-theme] .project-index a small { text-align: right; }
+.projects-intro > div { max-width: 600px; }
+html[data-theme] .project-card .scene-note { order: 4; margin-top: 18px; padding: 12px 14px; border: 0; border-left: 2px solid var(--line-strong); background: var(--bg-2); font-size: 13.5px; color: var(--muted); }
+html[data-theme] .project-card .pg-head .status { background: var(--bg); }
+.project-card strong { color: var(--ink); font-weight: 600; }
+
+/* Project nodes on the site overview */
+.tag3d.project button {
+  display: inline-flex; align-items: baseline; gap: 7px; padding: 5px 9px 5px 8px; transform: translate(-50%, -50%); max-width: none; white-space: nowrap;
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: color-mix(in srgb, var(--scene-bg) 80%, transparent);
+  transition: border-color var(--dur-2), background var(--dur-2);
+}
+.tag3d.project button b { font: 600 12.5px var(--font-mono); letter-spacing: .04em; color: var(--accent); }
+.tag3d.project button small { font: 400 11.5px var(--font-mono); letter-spacing: .01em; text-transform: none; color: var(--ink); }
+.tag3d.project[data-kind='development'] button { border-style: dashed; }
+.tag3d.project.is-hot button, .tag3d.project button:hover { border-color: var(--accent); border-style: solid; background: color-mix(in srgb, var(--scene-bg) 60%, color-mix(in srgb, var(--accent) 30%, transparent)); color: var(--ink); }
+
+/* ---------- Project directory ---------- */
+.dir-table { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+.dir-row { position: relative; display: grid; grid-template-columns: 72px 1fr auto; gap: 8px 28px; align-items: start; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.dir-num { font: 500 14px var(--font-mono); color: var(--ink); padding-top: 5px; }
+.dir-row h3 { font-size: clamp(21px, 1.9vw, 26px); }
+.dir-row h3 a::after { content: ''; position: absolute; inset: 0; }
+.dir-row h3 a:focus-visible { outline: none; }
+.dir-row:has(h3 a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dir-row:hover { background: linear-gradient(90deg, var(--accent-soft), transparent 70%); }
+.dir-q { margin-top: 6px; font-family: var(--font-serif); font-style: italic; font-size: 17px; line-height: 1.4; color: var(--muted); max-width: 46em; }
+.dir-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: 10px; font: 400 var(--t-label) var(--font-mono); color: var(--faint); }
+.dir-meta .pub-prog { position: relative; z-index: 1; margin-left: 0; color: var(--muted); }
+.dir-meta .pub-prog:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.dir-row .status { margin-top: 5px; }
+.dir-cards { margin-top: clamp(56px, 7vw, 88px); }
+.dir-cards .project-static { margin-top: 22px; scroll-margin-top: calc(var(--header-h) + 24px); }
+html[data-theme] .project-static .program-card { width: min(760px, 100%); opacity: 1; transform: none; box-shadow: none; border: 1px solid var(--line-strong); }
+
+/* ---------- 05 Scientific evidence: search, project filter, relationships ---------- */
+.pub-selects { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; }
+.pub-search input { font: 500 14px var(--font-sans); color: var(--ink); background: var(--bg-2); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 9px 10px; min-height: 40px; width: min(250px, 100%); }
+.pub-search input::placeholder { color: var(--faint); }
+.pub-program select { max-width: 250px; }
+.pub-rel { margin: 12px 0 0; display: grid; gap: 4px; font-size: 14px; }
+.pub-rel div { display: grid; grid-template-columns: 76px 1fr; gap: 10px; align-items: baseline; }
+.pub-rel dt { font: 400 var(--t-label) var(--font-mono); color: var(--faint); }
+.pub-rel dd { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--faint); }
+.pub-rel a { position: relative; z-index: 1; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.pub-rel a:hover { text-decoration-color: var(--accent); }
+.pub-rel a b { font: 500 var(--t-label) var(--font-mono); color: var(--muted); }
+.pub-rel .pub-prog { margin-left: 0; font: 500 var(--t-label) var(--font-mono); text-decoration: none; }
+.pub-rel .pub-prog:hover { text-decoration: underline; }
+.pub-row { scroll-margin-top: calc(var(--header-h) + 24px); }
+.pub-row:target, .pub-row.is-target { background: linear-gradient(90deg, var(--accent-soft), transparent 80%); box-shadow: -4px 0 0 var(--accent); }
+
+/* ---------- 06 About ---------- */
+.collab { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); max-width: 36em; }
+.collab .label { display: block; margin-bottom: 10px; color: var(--accent); }
+.collab .pg-dirs { font-size: 16px; color: var(--muted); }
+
+
+/* ---------- Mobile ---------- */
+@media (max-width: 860px) {
+  .project-ticks { display: none; }
+  /* Phones: the site stays clear in the upper half before the introduction scrolls in over it. */
+  .projects-intro { padding-top: 50vh; padding-top: 50svh; }
+  /* Keep the project numbers on the site overview; names are in the list below it. */
+  html[data-theme] .stage[data-hero='site'][data-chapter='0'] .tag3d.project.is-on { opacity: 1 !important; pointer-events: auto; }
+  .tag3d.project button { padding: 4px 6px; }
+  .tag3d.project button small { display: none; }
+  html[data-theme] .project-index a { grid-template-columns: 36px 1fr; }
+  html[data-theme] .project-index a small { grid-column: 2; text-align: left; }
+  .ladder { grid-template-columns: 1fr; }
+  .ladder li, .ladder li + li { padding: 22px 0; border-left: 0; }
+  .ladder li + li { border-top: 1px solid var(--line); }
+  .ladder li + li::before { content: '↓'; left: 0; top: -11px; }
+  .matrix .mx-prog { width: 30px; }
+  .matrix thead .mx-prog a { font-size: 12px; letter-spacing: -.05em; }
+  .matrix .mx-papers { display: none; }
+  .matrix .mx-project a { grid-template-columns: 1fr; gap: 0; padding: 10px 8px 10px 0; }
+  .matrix .mx-project a span { font-size: 15.5px; }
+  .mx-dot { width: 10px; height: 10px; }
+  .dir-row { grid-template-columns: 1fr auto; gap: 6px 14px; padding: 20px 0; }
+  .dir-num { grid-column: 1; grid-row: 1; padding: 0; }
+  .dir-row > div { grid-column: 1 / -1; grid-row: 2; }
+  .dir-row .status { grid-column: 2; grid-row: 1; margin: 0; }
+  .pub-selects { flex-direction: column; align-items: stretch; }
+  .pub-selects .pub-program { display: flex; justify-content: space-between; }
+  .pub-search input, .pub-program select { flex: 1; min-width: 0; width: 100%; max-width: 100%; }
+  .pub-rel div { grid-template-columns: 64px 1fr; }
+}
+@media (max-width: 380px) {
+  .pj-list li { grid-template-columns: 1fr; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .project-static .program-card { transition: none; } }
+@media (forced-colors: active) { .mx-dot { background: CanvasText; } }

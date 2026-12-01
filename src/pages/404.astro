@@ -1,0 +1,69 @@
+---
+// Not-found page. GitHub Pages serves dist/404.html for any missing path under /barcas-lab/.
+import '../styles/site.css';
+import '../styles/research.css';
+import '../styles/neural-spectrum.css';
+import { projects } from '../data/index.js';
+const rawBase = import.meta.env.BASE_URL;
+const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
+---
+<!doctype html>
+<html lang="en" class="no-js" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="robots" content="noindex" />
+  <title>Page not found · BARCAS</title>
+  <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+  <script is:inline>
+    (function () { var d = document.documentElement, t = 'dark'; d.classList.replace('no-js', 'js');
+      try { var s = localStorage.getItem('barcas-theme'); t = s === 'light' || s === 'dark' ? s : 'dark'; } catch (e) {}
+      d.dataset.theme = t; })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body class="project-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="pp-header container">
+    <a class="pp-back" href={base}>← BARCAS home</a>
+    <span class="pp-crumb">404</span>
+  </header>
+  <main id="main" class="container pp-main">
+    <span class="kicker">Page not found</span>
+    <h1 class="pp-title">This page isn't on the site.</h1>
+    <p class="pp-sub">The link may be old or mistyped. Start from the home page, or open one of the research projects.</p>
+    <nav aria-label="Research projects">
+      <ul class="nf-list">
+        <li><a href={base}>BARCAS home</a></li>
+        <li><a href={`${base}#directory`}>All research projects</a></li>
+        <li><a href={`${base}play/spot-the-hazard/`}>Play: Spot the Hazard</a></li>
+        {projects.map((p) => <li><a href={`${base}projects/${p.id}/`}>{p.name}</a></li>)}
+      </ul>
+    </nav>
+    <section class="hh" aria-labelledby="hh-title">
+      <h2 id="hh-title" class="kicker">While you're here</h2>
+      <canvas id="hh-game" tabindex="0" width="640" height="260" role="img"
+        aria-label="Hard Hat Catch game. Press Space to start or pause; use the left and right arrow keys to move. Catch hard hats, dodge bricks."></canvas>
+      <p id="hh-status" class="sr-only" aria-live="polite"></p>
+    </section>
+  </main>
+  <script is:inline src={`${base}404-game.js`} defer></script>
+  <footer class="container pp-foot"><a href={base}>BARCAS · Building AI and Robotics for Construction Automation and Safety</a></footer>
+  <style>
+    .nf-list { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+    .nf-list a { display: block; padding: .8rem 1rem; border: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: .6rem; text-decoration: none; color: inherit; }
+    .nf-list a:hover, .nf-list a:focus-visible { border-color: currentColor; }
+    .hh { margin: 3rem 0 1rem; }
+    .hh h2 { display: block; margin-bottom: .8rem; }
+    #hh-game { display: block; width: 100%; max-width: 720px; aspect-ratio: 640 / 260; border-radius: .6rem; touch-action: none; cursor: pointer;
+      border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+      --g-bg: #070a12; --g-ink: #e8ecf4; --g-muted: #8f9ab3; --g-accent: #ff9a2e; --g-hat: #ffd34d; --g-brick: #e0603a; }
+    #hh-game:focus-visible { outline: 2px solid #53e3ff; outline-offset: 3px; }
+    [data-theme="light"] #hh-game { --g-bg: #eef2f7; --g-ink: #0f172a; --g-muted: #5b6b82; --g-accent: #ea7a10; --g-hat: #d89b00; --g-brick: #c2410c; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  </style>
+</body>
+</html>

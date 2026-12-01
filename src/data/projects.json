@@ -1,0 +1,304 @@
+{
+  "note": "Only owner-approved public project records belong here. Each record needs publicDisclosureApproved: true, a verified `maturity` (implemented | development | experiments | published | planned), a `kind` (evidence | development) and, to appear on the digital twin, the `anchor` of a station in stations.json. Optional approved fields: `developing` (what is being built), `implementation` (existing implementation or experiment), `links` ([{ label, url }] for a public demonstration or repository). Never add internal names, unpublished results or manuscript associations without explicit approval.",
+  "developmentStatement": "No results have been published and nothing has been publicly demonstrated. This entry describes research under development, not a deployed, integrated or validated system.",
+  "projects": [
+    {
+      "id": "severe-injury-intelligence",
+      "name": "Severe Injury Intelligence",
+      "subtitle": "Interactive analysis of OSHA severe injury reports",
+      "publicDisclosureApproved": true,
+      "approvalSource": "Already public at barcaboy-ovid.github.io/sir/ (deployed April 2026) and linked from the owner's site.",
+      "kind": "development",
+      "maturity": "implemented",
+      "question": "Which combinations of sector, event, body part and injury nature account for the most severe construction injuries reported to OSHA, and where should prevention effort look first?",
+      "problem": "Employers must report hospitalizations, amputations and eye losses to federal OSHA, producing thousands of narrative records a year. Read one at a time, they are hard to turn into prevention priorities.",
+      "developing": "A browser-based dashboard over the public OSHA Severe Injury Reports for construction (2015–2024). It groups cases by event, source, body part, nature and industry sector, ranks patterns on a likelihood × severity matrix, and lets readers search and read the underlying narratives.",
+      "limitations": "Covers severe injuries reported to federal OSHA (2015–2024). Counts describe reported cases, not individual injury risk.",
+      "relatedNote": "Draws on the same public OSHA Severe Injury Report data analysed in the published Buildings (2026) head-injury study.",
+      "links": [
+        {
+          "label": "Open the dashboard",
+          "url": "https://barcaboy-ovid.github.io/sir/"
+        },
+        {
+          "label": "Earlier OSHA SIR dashboard (2015–2023)",
+          "url": "https://barcaboy-ovid.github.io/OSHA-SIR/"
+        }
+      ],
+      "media": [
+        {
+          "kind": "image",
+          "src": "sir-overview.webp",
+          "srcSmall": "sir-overview-640.webp",
+          "width": 1200,
+          "height": 750,
+          "alt": "Severe Injury Intelligence dashboard overview: totals for 10,504 severe construction cases from 2015 to 2024, the top event (fall to lower level) and a navigation sidebar.",
+          "caption": "Dashboard overview: event, sector and severity patterns across 10,504 reported cases."
+        }
+      ]
+    },
+    {
+      "id": "phasera",
+      "name": "Phasera",
+      "subtitle": "BIM-integrated 4D construction planning",
+      "publicDisclosureApproved": true,
+      "approvalSource": "Owner CV v10 (29 Nov 2026), Research Software section.",
+      "kind": "development",
+      "maturity": "development",
+      "anchor": "office",
+      "question": "How can a schedule stay reliably linked to the building model as both change, so that 4D plans, quantities and costs remain traceable to their sources?",
+      "problem": "Schedules, BIM models and cost data usually live in separate tools. When a model is revised, activity–element links silently break and 4D simulations stop reflecting the plan.",
+      "developing": "A local-first planning platform that imports IFC models and schedules, computes the critical path, binds activities to model elements and plays the result as a 4D sequence. It adds quantity and cost workflows and model-revision checks that keep each link traceable.",
+      "implementation": "An alpha version runs locally on synthetic sample projects (IFC import, CPM schedule, activity–element binding and 4D playback). Shown here as a screen recording.",
+      "limitations": "Shown on Phasera’s synthetic sample project. Open-source release planned for 2027.",
+      "links": [],
+      "media": [
+        {
+          "kind": "video",
+          "src": "phasera-4d-sequence.mp4",
+          "webm": "phasera-4d-sequence.webm",
+          "poster": "phasera-4d-poster.webp",
+          "width": 640,
+          "height": 670,
+          "alt": "Phasera 4D view of a synthetic industrial plant model; as the schedule date advances, elements change colour by construction status.",
+          "caption": "4D sequencing: element status changes as the schedule date advances (synthetic sample project)."
+        },
+        {
+          "kind": "image",
+          "src": "phasera-02-PLAN.webp",
+          "srcSmall": "phasera-02-PLAN-640.webp",
+          "width": 1200,
+          "height": 750,
+          "alt": "Phasera PLAN workspace: a 3D model of a synthetic industrial plant beside a schedule with CPM dates and a Gantt chart.",
+          "caption": "Model and critical-path schedule side by side."
+        }
+      ]
+    },
+    {
+      "id": "keepout-simulation",
+      "name": "Construction Robot Keep-Out Simulation",
+      "subtitle": "Safety-aware robot decisions on simulated sites",
+      "publicDisclosureApproved": true,
+      "approvalSource": "Owner request (29 Nov 2026) to showcase the research portfolio; publication clearance listed in WEBSITE_ASSETS.md",
+      "kind": "development",
+      "maturity": "experiments",
+      "anchor": "robot-worker",
+      "question": "How reliably can a construction robot decide whether a zone is safe to enter when its perception relies on vision–language models?",
+      "problem": "Mobile robots on construction sites must respect keep-out zones around excavations, suspended loads and workers. Vision-based judgements about these zones can change from one viewpoint to the next.",
+      "developing": "Simulated construction sites viewed from a robot camera, with controlled scene changes, so keep-out decisions can be compared under the same conditions.",
+      "limitations": "Simulation study; manuscript in preparation.",
+      "links": [],
+      "media": []
+    },
+    {
+      "id": "training-simulator",
+      "name": "Situated Safety-Training Simulator",
+      "subtitle": "First-person construction safety learning",
+      "publicDisclosureApproved": true,
+      "approvalSource": "Owner request (29 Nov 2026) to showcase the research portfolio; publication clearance listed in WEBSITE_ASSETS.md",
+      "kind": "development",
+      "maturity": "implemented",
+      "anchor": "assistant",
+      "question": "How can a state-aware digital instructor support a learner’s safety decisions while they work through a simulated construction site?",
+      "problem": "Safety training usually happens in a classroom, far from the conditions in which hazards actually appear on site.",
+      "developing": "An Unreal Engine environment with a first-person construction site and an embodied AI instructor that responds to what the learner is doing, built around scripted site activities.",
+      "limitations": "Learner studies are planned.",
+      "links": [],
+      "media": [
+        {
+          "kind": "image",
+          "src": "training-sim-deck-2.webp",
+          "width": 1200,
+          "height": 676,
+          "alt": "Another view of the timber deck scene with the instructor character.",
+          "caption": "The same activity from the learner’s position.",
+          "srcSmall": "training-sim-deck-2-640.webp"
+        }
+      ]
+    },
+    {
+      "id": "multi-view-progress-monitoring",
+      "name": "Multi-View Construction Progress Monitoring",
+      "subtitle": "Tracking building components across views and dates",
+      "publicDisclosureApproved": true,
+      "approvalSource": "Owner request (29 Nov 2026) to showcase the research portfolio; publication clearance listed in WEBSITE_ASSETS.md",
+      "kind": "development",
+      "maturity": "experiments",
+      "anchor": "camera",
+      "question": "How can vision-based progress monitoring keep track of the same building component across camera views and construction dates?",
+      "problem": "Visual progress monitoring counts installed components. When a column seen today is mistaken for a new one, progress estimates drift.",
+      "developing": "Synthetic construction scenes generated from IFC building models provide exact ground truth for testing how components are matched across viewpoints.",
+      "limitations": "Synthetic scenes generated from IFC models; manuscript in preparation.",
+      "links": [],
+      "media": [
+        {
+          "kind": "image",
+          "src": "crossview-same-object-public.webp",
+          "width": 1200,
+          "height": 416,
+          "alt": "Two rendered views of the same synthetic building model under construction, with one structural component marked in both views.",
+          "caption": "Method illustration — not an experimental result.",
+          "srcSmall": "crossview-same-object-public-640.webp"
+        }
+      ]
+    },
+    {
+      "id": "floor-opening-perception",
+      "name": "Vision-Based Ground-Hazard Perception",
+      "subtitle": "Camera-based perception of floor openings and edges",
+      "publicDisclosureApproved": true,
+      "approvalSource": "Owner request (29 Nov 2026) to showcase the research portfolio; publication clearance listed in WEBSITE_ASSETS.md",
+      "kind": "development",
+      "maturity": "experiments",
+      "question": "How should camera-based perception of floor openings and slab edges be evaluated when it informs safety decisions?",
+      "problem": "Floor openings and unprotected edges cause serious falls. Camera-based robots and assistants increasingly estimate depth from a single image, but accurate depth is not the same as a correct ground-safety decision.",
+      "developing": "Simulated floor scenes viewed from a robot camera, compared against known safe and hazardous areas.",
+      "limitations": "Simulation study; manuscript in preparation.",
+      "links": [],
+      "media": []
+    },
+    {
+      "id": "lunar-robotic-construction",
+      "name": "Lunar Robotic Construction",
+      "subtitle": "Simulating regolith excavation for berm building",
+      "publicDisclosureApproved": true,
+      "approvalSource": "Owner request (29 Nov 2026) to showcase the research portfolio; publication clearance listed in WEBSITE_ASSETS.md",
+      "kind": "development",
+      "maturity": "experiments",
+      "question": "How can a robot plan and carry out excavation and berm building with lunar regolith under low gravity and limited power?",
+      "problem": "Protective berms on the Moon will need robots that excavate and move regolith autonomously; soil behaviour and torque limits make this hard to plan.",
+      "developing": "Particle-based simulation of a rotating excavation drum in regolith-like material, combined with a planning layer for repeated dig-and-deposit cycles.",
+      "limitations": "Simulation study.",
+      "links": [],
+      "media": [
+        {
+          "kind": "video",
+          "src": "lunar-drum-excavation.mp4",
+          "webm": "lunar-drum-excavation.webm",
+          "poster": "lunar-drum-excavation-poster.webp",
+          "width": 640,
+          "height": 490,
+          "alt": "Particle simulation of a rotating drum excavating regolith-like material; particles are coloured by displacement.",
+          "caption": "Drum excavation in a particle-based regolith simulation."
+        }
+      ]
+    },
+    {
+      "id": "safety-motion-studio",
+      "name": "Construction Safety Motion Studio",
+      "subtitle": "3D explainers for common site hazards",
+      "publicDisclosureApproved": true,
+      "approvalSource": "Owner request (29 Nov 2026) to showcase the research portfolio; publication clearance listed in WEBSITE_ASSETS.md",
+      "kind": "development",
+      "maturity": "implemented",
+      "anchor": "briefing",
+      "question": "Can short, accurate 3D animations make hazard mechanisms easier to recognise than text-based briefings?",
+      "problem": "Pre-task briefings describe hazards in words; workers must imagine how equipment paths, openings and people interact.",
+      "developing": "A browser-based 3D animation pipeline that produces short explainers, such as equipment–pedestrian separation and floor-opening covers, from scripted construction scenes.",
+      "limitations": "Explainers are illustrative; their effect on learning has not been tested yet.",
+      "links": [],
+      "media": [
+        {
+          "kind": "video",
+          "src": "motion-equipment-pedestrian.mp4",
+          "width": 640,
+          "height": 360,
+          "alt": "Animated explainer: a loader and pedestrians on a site, showing where their routes cross and how separation prevents contact.",
+          "caption": "Equipment and pedestrian interaction.",
+          "webm": "motion-equipment-pedestrian.webm",
+          "poster": "motion-equipment-pedestrian-poster.webp"
+        },
+        {
+          "kind": "video",
+          "src": "motion-floor-opening.mp4",
+          "width": 640,
+          "height": 360,
+          "alt": "Animated explainer: a floor opening, its cover and how a worker should check before stepping.",
+          "caption": "Floor openings: from hazard recognition to prevention.",
+          "webm": "motion-floor-opening.webm",
+          "poster": "motion-floor-opening-poster.webp"
+        }
+      ]
+    },
+    {
+      "id": "simready-construction-world",
+      "name": "SimReady Construction World",
+      "subtitle": "Interactive construction simulation",
+      "publicDisclosureApproved": true,
+      "approvalSource": "Owner CV v10 (29 Nov 2026), Research Software section.",
+      "kind": "development",
+      "maturity": "planned",
+      "question": "How can construction scenes be authored reproducibly, with physics-enabled interaction, so robotic and visual safety methods are tested under the same conditions?",
+      "problem": "Robotic and visual-safety studies on construction sites are hard to repeat: every site and every day is different.",
+      "developing": "Reproducible construction scene authoring and physics-enabled interaction in a 3D web environment, for robotic and visual safety research.",
+      "limitations": "Exploratory work; any open-source release depends on asset licensing and release readiness.",
+      "links": [],
+      "media": []
+    },
+    {
+      "id": "bim-guided-inspection",
+      "name": "BIM- and Schedule-Aware Inspection",
+      "subtitle": "Keeping inspection findings linked through revisions",
+      "publicDisclosureApproved": true,
+      "approvalSource": "Owner request (29 Nov 2026) to showcase the research portfolio; publication clearance listed in WEBSITE_ASSETS.md",
+      "kind": "development",
+      "maturity": "development",
+      "question": "How can inspection observations stay linked to the right building element and activity when the model and schedule are revised?",
+      "problem": "Inspection findings lose their context when BIM elements and schedule activities are split, merged or renamed.",
+      "developing": "A workflow that matches observations to IFC elements, zones and activities, re-checks every link after a revision and routes uncertain links to human review.",
+      "limitations": "Manuscript in preparation.",
+      "links": [],
+      "media": []
+    },
+    {
+      "id": "head-injury-research",
+      "name": "Severe Head-Injury Prevention Research",
+      "subtitle": "Published studies of OSHA severe injury reports",
+      "publicDisclosureApproved": true,
+      "approvalSource": "Owner request (29 Nov 2026) to showcase the research portfolio; publication clearance listed in WEBSITE_ASSETS.md",
+      "kind": "evidence",
+      "maturity": "published",
+      "question": "Where should head-injury prevention effort go first, and what do severe-injury reports say about head protection?",
+      "problem": "Head injuries are among the most severe construction injuries, yet prevention priorities are often set by raw case counts.",
+      "developing": "Epidemiological analysis of 1,485 OSHA severe head-injury reports (2015–2024) across construction sectors, compared with workforce shares, and a study of the transition from Type I hard hats to Type II safety helmets.",
+      "demonstrated": "Published in Buildings (2026) and the proceedings of the Construction Research Congress 2026.",
+      "limitations": "Federal OSHA jurisdictions; reported cases, not individual risk.",
+      "links": [],
+      "media": [
+        {
+          "kind": "image",
+          "src": "head-injury-sector-figure.webp",
+          "width": 1200,
+          "height": 472,
+          "alt": "Bar charts of severe head-injury reports by construction sector, with workforce-relative comparisons.",
+          "caption": "Sector priorities. Figure from Ovid, Albert and Alsharef (2026), Buildings 16(20), 4137, CC BY 4.0.",
+          "srcSmall": "head-injury-sector-figure-640.webp"
+        },
+        {
+          "kind": "image",
+          "src": "head-injury-workforce-figure.webp",
+          "width": 1200,
+          "height": 472,
+          "alt": "Charts comparing observed and expected head-injury reports by workforce group.",
+          "caption": "Workforce-relative comparison. Buildings (2026), CC BY 4.0.",
+          "srcSmall": "head-injury-workforce-figure-640.webp"
+        }
+      ]
+    },
+    {
+      "id": "sitesplat3dgs",
+      "name": "SiteSplat3DGS",
+      "subtitle": "Phone-based reality capture",
+      "publicDisclosureApproved": true,
+      "approvalSource": "Owner CV v10 (29 Nov 2026), Research Software section.",
+      "kind": "development",
+      "maturity": "development",
+      "question": "Can ordinary phone imagery, reconstructed with 3D Gaussian Splatting, document site conditions well enough to compare with BIM/IFC models?",
+      "problem": "Laser scanning gives accurate as-built records but is costly to repeat. Teams need lighter ways to document progress and existing conditions.",
+      "developing": "Phone-based capture and 3D Gaussian Splatting workflows for site documentation, visualization and comparison with BIM/IFC representations.",
+      "limitations": "Open-source release planned for 2027.",
+      "links": [],
+      "media": []
+    }
+  ]
+}

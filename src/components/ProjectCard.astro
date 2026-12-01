@@ -1,0 +1,30 @@
+---
+// A compact card for one research project in the homepage directory (2026-12-01): thumbnail, title,
+// maturity, research question, programs and a link. The full public record stays on /projects/<id>/;
+// a native <details> keeps the same public fields available here without JavaScript.
+import { MATURITY_LABEL, programsForProject } from '../data/index.js';
+import ProjectFields from './ProjectFields.astro';
+
+const { project, num } = Astro.props;
+const rawBase = import.meta.env.BASE_URL;
+const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
+const m0 = project.media?.[0];
+const thumb = m0 ? `${base}media/${m0.kind === 'video' ? m0.poster : (m0.srcSmall ?? m0.src)}` : null;
+const progs = programsForProject(project.id);
+---
+<div class="program-card project-card pc-compact" tabindex="-1">
+  <div class="pg-head"><span class="pg-tag">{num}</span><span>{project.subtitle ?? 'Research project'}</span><span class="pg-fn"><span class="status" data-s={project.maturity}>{MATURITY_LABEL[project.maturity]}</span></span></div>
+  <div class="pc-row">
+    {thumb && <a class="pc-thumb" href={`${base}projects/${project.id}/`} tabindex="-1" aria-hidden="true"><img src={thumb} alt="" width="320" height="200" loading="lazy" decoding="async" /></a>}
+    <div class="pc-text">
+      <h3 id={`pj-${project.id}`}>{project.name}</h3>
+      <p class="pc-desc">{project.question}</p>
+      {progs.length > 0 && <ul class="pc-progs" aria-label="Related research programs">{progs.map((p) => <li><a href={`${base}#program-${p.id}`} style={`--pcr:${p.color}`} title={p.name}><i aria-hidden="true"></i>{p.tag}<span class="sr-only"> {p.name}</span></a></li>)}</ul>}
+      <p class="pj-open"><a href={`${base}projects/${project.id}/`}>Explore project <span aria-hidden="true">→</span></a></p>
+    </div>
+  </div>
+  <details class="pc-more">
+    <summary>Full record</summary>
+    <ProjectFields project={project} />
+  </details>
+</div>

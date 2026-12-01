@@ -1,0 +1,74 @@
+---
+// The body of one OWNER-APPROVED research project. Everything shown comes from the public dataset
+// (src/data/projects.json + relations.json); nothing is rendered for a project that is not there.
+import { MATURITY, TYPE_LABEL, developmentStatement, programsForProject, recordsForProject } from '../data/index.js';
+
+const { project } = Astro.props;
+const progs = programsForProject(project.id);
+const papers = recordsForProject(project.id);
+const m = MATURITY[project.maturity];
+const links = project.links ?? [];
+const media = (project.media ?? []).slice(0, Astro.props.mediaLimit ?? 1);
+const rawBase = import.meta.env.BASE_URL; const home = rawBase.endsWith('/') ? rawBase : rawBase + '/'; const base = home + 'media/';
+// Program and paper anchors live on the homepage: link there explicitly so they also work from /projects/<id>/.
+---
+<p class="pg-question">“{project.question}”</p>
+<div class="pg-block">
+  <span class="label">Research problem</span>
+  <p>{project.problem}</p>
+</div>
+<div class="pg-block">
+  <span class="label">How it works</span>
+  <p>{project.developing ?? project.approach}</p>
+</div>
+{media.map((md) => (
+  <figure class="pj-media">
+    {md.kind === 'video' ? (
+      <video class="pj-video" width={md.width} height={md.height} poster={base + md.poster} muted loop playsinline preload="none" controls aria-label={md.alt}>
+        {md.webm && <source src={base + md.webm} type="video/webm" />}
+        <source src={base + md.src} type="video/mp4" />
+      </video>
+    ) : (
+      <img src={base + md.src} srcset={md.srcSmall ? `${base + md.srcSmall} 640w, ${base + md.src} ${md.width}w` : undefined} sizes="(max-width: 700px) 92vw, 560px" width={md.width} height={md.height} alt={md.alt} loading="lazy" decoding="async" />
+    )}
+    <figcaption>{md.caption}</figcaption>
+  </figure>
+))}
+<div class="pg-block">
+  <span class="label">Status</span>
+  <p><strong>{m.label}.</strong> {m.text}</p>
+</div>
+{project.limitations && (
+  <div class="pg-block">
+    <span class="label">Scope</span>
+    <p>{project.limitations}</p>
+  </div>
+)}
+{project.implementation && (
+  <div class="pg-block">
+    <span class="label">What exists today</span>
+    <p>{project.implementation}</p>
+  </div>
+)}
+<div class="pg-block">
+  <span class="label">Related research programs</span>
+  <ul class="pj-programs">
+    {progs.map((p) => <li><a href={`${home}#program-${p.id}`} style={`--pcr:${p.color}`}><i aria-hidden="true"></i><b>{p.tag}</b><span>{p.name}</span></a></li>)}
+  </ul>
+</div>
+<div class="pg-block">
+  <span class="label">Associated papers</span>
+  {papers.length > 0 ? (
+    <ul class="ch-work pg-work">
+      {papers.map((r) => (
+        <li><span class="status" data-s="Published">Published</span><span><a href={`${home}#paper-${r.id}`}>{r.title}</a><small>{TYPE_LABEL[r.type]} · {r.venue} · {r.year} · <a href={r.url} target="_blank" rel="noopener noreferrer" aria-label={`DOI for ${r.title} (opens in a new tab)`}>doi ↗</a></small></span></li>
+      ))}
+    </ul>
+  ) : <p class="pg-none">No publication yet.{project.relatedNote && <span> {project.relatedNote}</span>}</p>}
+</div>
+<div class="pg-block">
+  <span class="label">Public demonstration or repository</span>
+  {links.length > 0
+    ? <ul class="pg-dirs">{links.map((l) => <li><a href={l.url} target="_blank" rel="noopener noreferrer">{l.label} ↗</a></li>)}</ul>
+    : <p>None released.</p>}
+</div>

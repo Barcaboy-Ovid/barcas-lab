@@ -1,0 +1,117 @@
+{
+  "programs": [
+    {
+      "id": "cdi",
+      "tag": "CDI",
+      "name": "Construction Decision Intelligence",
+      "region": "Prefrontal cortex",
+      "function": "Plans, weighs evidence, decides",
+      "color": "#ff9a2e"
+    },
+    {
+      "id": "car",
+      "tag": "CAR",
+      "name": "Construction Autonomy & Robotics",
+      "region": "Motor cortex",
+      "function": "Turns intent into movement",
+      "color": "#ffd34d"
+    },
+    {
+      "id": "hai",
+      "tag": "HAI",
+      "name": "Human–AI Interaction",
+      "region": "Temporal lobe",
+      "function": "Language and understanding others",
+      "color": "#b38cff"
+    },
+    {
+      "id": "cvi",
+      "tag": "CVI",
+      "name": "Construction Visual Intelligence",
+      "region": "Occipital lobe",
+      "function": "Sees",
+      "color": "#53e3ff"
+    },
+    {
+      "id": "osha",
+      "tag": "OSHA",
+      "name": "Injury & Incident Intelligence",
+      "region": "Hippocampus",
+      "function": "Turns experience into memory",
+      "color": "#ff5f8f"
+    },
+    {
+      "id": "fpi",
+      "tag": "FPI",
+      "name": "Field Production Intelligence",
+      "region": "Cerebellum",
+      "function": "Coordinates timing",
+      "color": "#6fe07f"
+    },
+    {
+      "id": "hip",
+      "tag": "HIP",
+      "name": "Head Injury Prevention",
+      "region": "Brainstem",
+      "function": "Keeps the body alive",
+      "color": "#ff7b54"
+    }
+  ],
+  "incubator": {
+    "id": "inc",
+    "tag": "INC",
+    "name": "Idea Incubator",
+    "region": "Default mode network",
+    "function": "Wanders and connects",
+    "color": "#8ef0c0",
+    "exploratory": true
+  },
+  "connections": [
+    {
+      "a": "osha",
+      "b": "hip"
+    },
+    {
+      "a": "osha",
+      "b": "cdi"
+    },
+    {
+      "a": "cvi",
+      "b": "car"
+    },
+    {
+      "a": "cdi",
+      "b": "hai"
+    },
+    {
+      "a": "hai",
+      "b": "car"
+    },
+    {
+      "a": "cdi",
+      "b": "fpi"
+    },
+    {
+      "a": "cvi",
+      "b": "cdi"
+    },
+    {
+      "a": "car",
+      "b": "fpi"
+    },
+    {
+      "a": "cvi",
+      "b": "hai"
+    },
+    {
+      "a": "inc",
+      "b": "cvi",
+      "exploratory": true
+    },
+    {
+      "a": "inc",
+      "b": "hai",
+      "exploratory": true
+    }
+  ]
+}

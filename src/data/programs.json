@@ -1,0 +1,207 @@
+{
+  "note": "Research programs are long-term research directions of the BARCAS vision. `challenges` restate the problem described in `why`; `directions` are intended capabilities: plans, not results. Projects and publications are linked through relations.json, never copied here.",
+  "programs": [
+    {
+      "id": "cdi",
+      "tag": "CDI",
+      "name": "Construction Decision Intelligence",
+      "region": "Prefrontal cortex",
+      "function": "Plans, weighs evidence, decides",
+      "color": "#ff9a2e",
+      "analogy": "The prefrontal cortex holds a plan in mind, weighs evidence, and stops actions that no longer fit the situation. CDI studies the same capacity for construction: confirming that required safety controls are in place before work begins, and checking them again when the plan changes.",
+      "question": "When can an intelligent system make a reliable, evidence-grounded safety decision under uncertainty, and when should it defer to a person?",
+      "why": "Many serious incidents involve a plan that no longer matched the work: a late change, an interacting activity, a missing control. Language models can now draft pre-task plans and safety checks, but fluent output is not the same as a correct decision. Construction needs systems whose recommendations trace back to evidence and that abstain when the evidence is insufficient.",
+      "challenges": [
+        "Fluent language-model output is not the same as a correct safety decision",
+        "Plans stop matching the work after late changes and when activities interact",
+        "A system has to recognize when its evidence is insufficient and defer to a person"
+      ],
+      "directions": [
+        "Verify required safety controls before work starts, grounded in regulations and the task plan",
+        "Reassess exposure when site conditions or schedules change at the last minute",
+        "Prioritize high-energy exposures over frequent, low-severity hazards",
+        "Detect hazards created when activities of different trades interact",
+        "Benchmark the safety decision competence of language models",
+        "Evidence-grounded, verifier-gated generation of pre-task plans"
+      ],
+      "methods": ["Retrieval-grounded language models", "Verification and abstention", "Regulatory knowledge (OSHA)", "Decision analysis"]
+    },
+    {
+      "id": "car",
+      "tag": "CAR",
+      "name": "Construction Autonomy & Robotics",
+      "region": "Motor cortex",
+      "function": "Turns intent into movement",
+      "color": "#ffd34d",
+      "analogy": "The motor cortex turns intention into controlled movement and corrects it continuously from feedback. CAR asks robots to do the same on a changing jobsite: confirm the scene before acting, and stop or ask when they are unsure.",
+      "question": "How can a construction robot recognize its own uncertainty, verify site conditions, and avoid unsafe actions around people?",
+      "why": "Robots are reaching jobsites for layout, inspection and material handling, but a site changes by the hour and is shared with workers. A robot acting on an outdated map or a misheard instruction can create new hazards. Safe autonomy needs verification and the ability to decline a task, not only capability.",
+      "challenges": [
+        "A jobsite changes by the hour, so a robot's map and plan go out of date",
+        "Robots share space with workers, and a misheard instruction can create a new hazard",
+        "Capability is not enough: a robot must verify conditions and be able to decline a task"
+      ],
+      "directions": [
+        "Detect scene changes that invalidate a robot's plan",
+        "Measure how uncertainty in spoken instructions leads to unsafe robot motion",
+        "Active safety verification before and during robot tasks",
+        "BIM- and schedule-aware robotic inspection before work is concealed",
+        "Turn crew huddle decisions into robot verification tasks"
+      ],
+      "methods": ["Mobile robotics", "Simulation", "Uncertainty estimation", "BIM-aware task planning"]
+    },
+    {
+      "id": "hai",
+      "tag": "HAI",
+      "name": "Human–AI Interaction",
+      "region": "Temporal lobe",
+      "function": "Language and understanding others",
+      "color": "#b38cff",
+      "analogy": "The temporal lobe supports language, meaning, and understanding other people. HAI studies how workers and students talk with, learn from and rely on AI, and whether they remain capable when the AI is wrong or absent.",
+      "question": "How do people learn from, rely on and work alongside intelligent systems, and does that collaboration leave them more capable?",
+      "why": "Generative AI is already used for hazard-recognition training and safety questions. If people over-trust confident answers, AI can erode the judgment that safety depends on. Designing for calibrated reliance, and measuring learning rather than satisfaction, is a research problem in its own right.",
+      "challenges": [
+        "People can over-trust confident AI answers",
+        "Satisfaction with an AI tool is not evidence of learning",
+        "People must remain capable when the AI is wrong or absent"
+      ],
+      "directions": [
+        "A regulation-grounded, situated AI assistant evaluated with workers",
+        "Socratic versus direct AI guidance for responding to last-minute changes",
+        "Confidence inflation and over-reliance on AI answers",
+        "Hazard attention measured with eye tracking in virtual reality",
+        "AI teammates that coordinate human–robot crews"
+      ],
+      "methods": ["Human-subject experiments", "Learning measurement", "Eye tracking and VR", "Conversational AI"]
+    },
+    {
+      "id": "cvi",
+      "tag": "CVI",
+      "name": "Construction Visual Intelligence",
+      "region": "Occipital lobe",
+      "function": "Sees",
+      "color": "#53e3ff",
+      "analogy": "The visual cortex turns light into a structured scene, and it can be fooled. CVI studies when an AI's view of a construction site is wrong, and which evidence makes a visual judgment trustworthy enough to act on.",
+      "question": "Why does visual AI fail on construction sites, and which evidence or safeguards make its output reliable enough for safety decisions?",
+      "why": "Detection benchmarks reward correct boxes, not safe decisions. Clutter, occlusion, unusual viewpoints and look-alike objects are normal on sites, and a confident error can be worse than no answer. CVI links the quality of perception to the decision it is meant to support.",
+      "challenges": [
+        "Detection benchmarks reward correct boxes, not safe decisions",
+        "Clutter, occlusion, unusual viewpoints and look-alike objects are normal on sites",
+        "A confident visual error can be worse than no answer"
+      ],
+      "directions": [
+        "Does better depth estimation lead to safer decisions about floor openings?",
+        "Closed-set versus open-vocabulary detectors in real construction scenes",
+        "Consistent object association across camera views",
+        "Vision–language models on egocentric site video",
+        "Robustness of construction vision to adversarial and natural corruption",
+        "BIM-aligned 3D reconstruction of site conditions"
+      ],
+      "methods": ["Object detection", "Vision–language models", "3D reconstruction", "Failure analysis"]
+    },
+    {
+      "id": "osha",
+      "tag": "OSHA",
+      "name": "Injury & Incident Intelligence",
+      "region": "Hippocampus",
+      "function": "Turns experience into memory",
+      "color": "#ff5f8f",
+      "analogy": "The hippocampus consolidates experience into memory that guides future behavior. This program turns thousands of federal severe-injury reports into evidence the industry can learn from, and asks how far that evidence can be trusted.",
+      "question": "Which mechanisms actually produce severe construction injuries, and how reliable is the evidence used to count them?",
+      "why": "Prevention priorities are set from injury records, yet the counts depend on who reports, how narratives are coded, and which denominator is used. Mechanism-level analysis of OSHA Severe Injury Reports can show where controls are missing, provided the measurement itself is examined.",
+      "challenges": [
+        "Injury counts depend on who reports and how narratives are coded",
+        "Injury rates depend on the denominator that is used",
+        "Evidence drawn from records is only as sound as the measurement behind it"
+      ],
+      "directions": [
+        "Mechanism-level analysis of severe injuries by trade, task and equipment",
+        "Reliability of reported injury rates and of surveillance coding",
+        "Language models as measurement instruments for injury narratives, with validity checks",
+        "Severe injuries in adjacent high-hazard sectors such as oilfield services"
+      ],
+      "methods": ["OSHA Severe Injury Reports", "Narrative coding", "Rate and trend analysis", "Measurement validity"]
+    },
+    {
+      "id": "fpi",
+      "tag": "FPI",
+      "name": "Field Production Intelligence",
+      "region": "Cerebellum",
+      "function": "Coordinates timing",
+      "color": "#6fe07f",
+      "analogy": "The cerebellum compares intended movement with what actually happens and corrects the timing. FPI keeps plans, crews and schedules in step with what is really happening in the field.",
+      "question": "Can reliable AI keep construction plans aligned with field reality?",
+      "why": "Daily huddles, meetings and RFIs carry early warnings about schedule slips and unsafe workarounds, but the information rarely reaches the plan in time. Turning field discussion into tracked, reviewable actions is both a productivity and a safety problem.",
+      "challenges": [
+        "Early warnings raised in huddles, meetings and RFIs rarely reach the plan in time",
+        "Field discussion is spoken, unstructured and hard to track",
+        "Drift between plan and field affects both productivity and safety"
+      ],
+      "directions": [
+        "Issue identification and mitigation from construction meeting discussion",
+        "Planning support for field coordination",
+        "Detection of schedule-linked planning drift from huddle speech",
+        "Faster, traceable RFI resolution",
+        "Safety-informed scheduling"
+      ],
+      "methods": ["Speech and meeting analysis", "Language models", "Lookahead planning", "Schedule and model data (P6, IFC)"]
+    },
+    {
+      "id": "hip",
+      "tag": "HIP",
+      "name": "Head Injury Prevention",
+      "region": "Brainstem",
+      "function": "Keeps the body alive",
+      "color": "#ff7b54",
+      "analogy": "The brainstem sustains the functions life depends on. This program protects the head itself: it maps how severe head injuries happen on construction sites and asks whether head protection is tested against those conditions.",
+      "question": "Does head protection match how severe head injuries actually happen in construction?",
+      "why": "Head injuries are among the most severe outcomes in construction, and the industry is moving from Type I hard hats toward Type II helmets. Prevention priorities and equipment standards should reflect real injury mechanisms, impact locations and sectors, not only historical test configurations.",
+      "challenges": [
+        "Head injuries are among the most severe outcomes in construction",
+        "The industry is moving from Type I hard hats toward Type II helmets",
+        "Standards and test configurations may not reflect real injury mechanisms, impact locations and sectors"
+      ],
+      "directions": [
+        "Sectors and injury patterns that should set prevention priorities",
+        "Recurring head-injury scenarios and missing precursors in incident narratives",
+        "Head-contact patterns compared with helmet test coverage",
+        "Adoption of Type II helmets on construction sites",
+        "Simulation-based comparison of Type I and Type II protection, benchmarked against published test data"
+      ],
+      "methods": ["Injury epidemiology", "Narrative analysis", "Standards comparison", "Finite-element simulation"]
+    }
+  ],
+  "incubator": {
+    "id": "inc",
+    "tag": "INC",
+    "name": "Idea Incubator",
+    "region": "Default mode network",
+    "function": "Wanders and connects",
+    "color": "#8ef0c0",
+    "exploratory": true,
+    "analogy": "When the brain is not focused on a task, the default mode network links distant memories and ideas. Exploratory topics wait here until they are developed enough to justify a research program.",
+    "question": "Which exploratory idea deserves to become the next research program?",
+    "why": "The incubator is not a research program. It lists exploratory topics that have no committed projects.",
+    "directions": [
+      "Wearable biosensors for worker safety",
+      "Worker mental health and mental models of hazards",
+      "Structural health monitoring with robots and physics-informed neural networks",
+      "4D BIM for safety planning",
+      "Verification of temporary works"
+    ],
+    "methods": []
+  },
+  "connections": [
+    { "a": "osha", "b": "hip", "via": "shared national severe-injury records" },
+    { "a": "osha", "b": "cdi", "via": "injury evidence as executable OSHA knowledge" },
+    { "a": "cvi", "b": "car", "via": "shared perception and object association" },
+    { "a": "cdi", "b": "hai", "via": "hazard reasoning and coaching" },
+    { "a": "hai", "b": "car", "via": "AI and robot teammates" },
+    { "a": "cdi", "b": "fpi", "via": "safety reassessed when plans change" },
+    { "a": "cvi", "b": "cdi", "via": "visually inferred exposure" },
+    { "a": "car", "b": "fpi", "via": "huddle-directed verification" },
+    { "a": "cvi", "b": "hai", "via": "multimodal hazard recognition" },
+    { "a": "inc", "b": "cvi", "via": "exploratory ideas", "exploratory": true },
+    { "a": "inc", "b": "hai", "via": "exploratory ideas", "exploratory": true }
+  ]
+}

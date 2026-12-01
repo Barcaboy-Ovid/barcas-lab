@@ -1,0 +1,304 @@
+{
+  "lastVerified": "2026-11-14",
+  "verificationNote": "Bibliographic fields checked against Crossref/publisher records on 2026-11-14 (title, author order, venue, volume, issue, pages or article number, DOI). The CV (academic, 2026-10-28) is the reconciliation source for completeness. Where the CV and the publisher record differ, the publisher record is used and the difference is noted in `notes`.",
+  "published": [
+    {
+      "id": "j5-buildings-2026-head-injury",
+      "cvKey": "J5",
+      "type": "journal-article",
+      "year": 2026,
+      "title": "Prioritizing Severe Head Injury Prevention in U.S. Construction by Sector and Injury Pattern",
+      "authors": [
+        "A. Ovid",
+        "A. Albert",
+        "A. Alsharef"
+      ],
+      "venue": "Buildings",
+      "volume": "16",
+      "issue": "20",
+      "articleNumber": "4137",
+      "doi": "10.3390/buildings16204137",
+      "url": "https://doi.org/10.3390/buildings16204137",
+      "verified": "crossref"
+    },
+    {
+      "id": "j4-ieeeaccess-2026-prompt-to-protection",
+      "cvKey": "J4",
+      "type": "journal-article",
+      "year": 2026,
+      "title": "Prompt to Protection: A Comparative Study of Multimodal LLMs in Construction Hazard Recognition",
+      "authors": [
+        "N. Chaudhary",
+        "S. M. J. Uddin",
+        "S. S. Chandra",
+        "A. Ovid",
+        "A. Albert"
+      ],
+      "venue": "IEEE Access",
+      "volume": "14",
+      "pages": "70565–70580",
+      "doi": "10.1109/ACCESS.2026.3691685",
+      "url": "https://doi.org/10.1109/ACCESS.2026.3691685",
+      "verified": "crossref"
+    },
+    {
+      "id": "j3-aei-2025-meet2mitigate",
+      "cvKey": "J3",
+      "type": "journal-article",
+      "year": 2025,
+      "title": "Meet2Mitigate: An LLM-Powered Framework for Real-Time Issue Identification and Mitigation from Construction Meeting Discourse",
+      "authors": [
+        "G. Chen",
+        "A. Alsharef",
+        "A. Ovid",
+        "A. Albert",
+        "E. Jaselskis"
+      ],
+      "venue": "Advanced Engineering Informatics",
+      "volume": "64",
+      "articleNumber": "103068",
+      "doi": "10.1016/j.aei.2024.103068",
+      "url": "https://doi.org/10.1016/j.aei.2024.103068",
+      "verified": "crossref"
+    },
+    {
+      "id": "j2-caee-2024-chatgpt-education",
+      "cvKey": "J2",
+      "type": "journal-article",
+      "year": 2024,
+      "title": "ChatGPT as an Educational Resource for Civil Engineering Students",
+      "authors": [
+        "S. M. J. Uddin",
+        "A. Albert",
+        "M. Tamanna",
+        "A. Ovid",
+        "A. Alsharef"
+      ],
+      "venue": "Computer Applications in Engineering Education",
+      "volume": "32",
+      "issue": "4",
+      "articleNumber": "e22747",
+      "doi": "10.1002/cae.22747",
+      "url": "https://doi.org/10.1002/cae.22747",
+      "verified": "crossref"
+    },
+    {
+      "id": "j1-sustainability-2023-chatgpt-hazard",
+      "cvKey": "J1",
+      "type": "journal-article",
+      "year": 2023,
+      "title": "Leveraging ChatGPT to Aid Construction Hazard Recognition and Support Safety Education and Training",
+      "authors": [
+        "S. M. J. Uddin",
+        "A. Albert",
+        "A. Ovid",
+        "A. Alsharef"
+      ],
+      "venue": "Sustainability",
+      "volume": "15",
+      "issue": "9",
+      "articleNumber": "7121",
+      "doi": "10.3390/su15097121",
+      "url": "https://doi.org/10.3390/su15097121",
+      "verified": "crossref"
+    },
+    {
+      "id": "c10-crc2026-object-detectors",
+      "cvKey": "C10",
+      "type": "conference-paper",
+      "year": 2026,
+      "title": "Evaluating Closed-Set and Open-Vocabulary Object Detectors in Real-Time Construction Environment",
+      "authors": [
+        "A. Ovid",
+        "A. Albert",
+        "G. Chen",
+        "A. Alsharef",
+        "S. M. J. Uddin"
+      ],
+      "venue": "Construction Research Congress 2026",
+      "publisher": "ASCE",
+      "pages": "868–877",
+      "doi": "10.1061/9780784486962.084",
+      "url": "https://doi.org/10.1061/9780784486962.084",
+      "verified": "crossref"
+    },
+    {
+      "id": "c9-crc2026-youtube-chatgpt-chptd",
+      "cvKey": "C9",
+      "type": "conference-paper",
+      "year": 2026,
+      "title": "YouTube versus ChatGPT: Evaluating Digital Tools for Improving Construction Hazard Prevention through Design (CHPtD)",
+      "authors": [
+        "N. Chaudhary",
+        "A. Ovid",
+        "M. Tamanna",
+        "S. M. J. Uddin",
+        "A. Albert"
+      ],
+      "venue": "Construction Research Congress 2026",
+      "publisher": "ASCE",
+      "pages": "1205–1215",
+      "doi": "10.1061/9780784486993.118",
+      "url": "https://doi.org/10.1061/9780784486993.118",
+      "verified": "crossref",
+      "notes": "Author order follows the ASCE record. The 2026-10-28 CV lists Uddin, Albert, Ovid, Tamanna; please reconcile the CV."
+    },
+    {
+      "id": "c8-crc2026-head-protection",
+      "cvKey": "C8",
+      "type": "conference-paper",
+      "year": 2026,
+      "title": "Upgrading Head Protection: Supporting the Transition from Type I Hard Hats to Type II Safety Helmets",
+      "authors": [
+        "A. Ovid",
+        "A. Albert",
+        "S. D. Choi",
+        "M. Namian"
+      ],
+      "venue": "Construction Research Congress 2026",
+      "publisher": "ASCE",
+      "pages": "1289–1298",
+      "doi": "10.1061/9780784486993.126",
+      "url": "https://doi.org/10.1061/9780784486993.126",
+      "verified": "crossref"
+    },
+    {
+      "id": "c7-crc2026-neural-networks-bim",
+      "cvKey": "C7",
+      "type": "conference-paper",
+      "year": 2026,
+      "title": "Application of Neural Networks in BIM and 3D Reconstruction: A Systematic and Scientometric Review",
+      "authors": [
+        "A. Ovid",
+        "A. Albert",
+        "S. M. J. Uddin",
+        "A. Alsharef",
+        "G. Chen"
+      ],
+      "venue": "Construction Research Congress 2026",
+      "publisher": "ASCE",
+      "pages": "428–438",
+      "doi": "10.1061/9780784486979.041",
+      "url": "https://doi.org/10.1061/9780784486979.041",
+      "verified": "crossref"
+    },
+    {
+      "id": "c6-crc2026-incident-classification",
+      "cvKey": "C6",
+      "type": "conference-paper",
+      "year": 2026,
+      "title": "Automated Classification of Construction Incident Reports: A Systematic Review and Evaluation of Models",
+      "authors": [
+        "A. Ovid",
+        "A. Albert",
+        "A. Alsharef",
+        "S. M. J. Uddin",
+        "G. Chen"
+      ],
+      "venue": "Construction Research Congress 2026",
+      "publisher": "ASCE",
+      "pages": "858–867",
+      "doi": "10.1061/9780784486962.083",
+      "url": "https://doi.org/10.1061/9780784486962.083",
+      "verified": "crossref"
+    },
+    {
+      "id": "c5-crc2024-ai-robotics-review",
+      "cvKey": "C5",
+      "type": "conference-paper",
+      "year": 2024,
+      "title": "Applied AI and Robotics for Construction Operations—A Smart Review of the State of the Science",
+      "authors": [
+        "A. Ovid",
+        "A. Alsharef",
+        "S. M. J. Uddin",
+        "A. Albert"
+      ],
+      "venue": "Construction Research Congress 2024",
+      "publisher": "ASCE",
+      "pages": "913–923",
+      "doi": "10.1061/9780784485262.093",
+      "url": "https://doi.org/10.1061/9780784485262.093",
+      "verified": "crossref"
+    },
+    {
+      "id": "c4-crc2024-industry-challenges",
+      "cvKey": "C4",
+      "type": "conference-paper",
+      "year": 2024,
+      "title": "Biggest Challenges Facing the Construction Industry",
+      "authors": [
+        "A. Alsharef",
+        "A. Ovid",
+        "S. M. J. Uddin",
+        "A. Albert"
+      ],
+      "venue": "Construction Research Congress 2024",
+      "publisher": "ASCE",
+      "pages": "652–660",
+      "doi": "10.1061/9780784485286.065",
+      "url": "https://doi.org/10.1061/9780784485286.065",
+      "verified": "crossref"
+    },
+    {
+      "id": "c3-crc2024-mental-fatigue",
+      "cvKey": "C3",
+      "type": "conference-paper",
+      "year": 2024,
+      "title": "Measuring Mental Fatigue in Construction: State of the Science and Future Opportunities",
+      "authors": [
+        "S. M. J. Uddin",
+        "N. Tabassum",
+        "A. Ovid",
+        "A. Alsharef",
+        "A. Albert"
+      ],
+      "venue": "Construction Research Congress 2024",
+      "publisher": "ASCE",
+      "pages": "688–698",
+      "doi": "10.1061/9780784485293.069",
+      "url": "https://doi.org/10.1061/9780784485293.069",
+      "verified": "crossref"
+    },
+    {
+      "id": "c2-crc2024-covid-information",
+      "cvKey": "C2",
+      "type": "conference-paper",
+      "year": 2024,
+      "title": "Information Sources and Lessons Learned by Construction Organizations during the Early Months of the COVID-19 Pandemic in the US",
+      "authors": [
+        "A. Alsharef",
+        "S. M. J. Uddin",
+        "S. Banerjee",
+        "A. Ovid",
+        "A. Albert"
+      ],
+      "venue": "Construction Research Congress 2024",
+      "publisher": "ASCE",
+      "pages": "671–679",
+      "doi": "10.1061/9780784485286.067",
+      "url": "https://doi.org/10.1061/9780784485286.067",
+      "verified": "crossref"
+    },
+    {
+      "id": "c1-crc2024-covid-workforce-youtube",
+      "cvKey": "C1",
+      "type": "conference-paper",
+      "year": 2024,
+      "title": "Workforce Challenges Posed by the COVID-19 Pandemic: YouTube as a Data Source",
+      "authors": [
+        "S. M. J. Uddin",
+        "M. Tamanna",
+        "A. Alsharef",
+        "A. Ovid",
+        "A. Albert"
+      ],
+      "venue": "Construction Research Congress 2024",
+      "publisher": "ASCE",
+      "pages": "170–179",
+      "doi": "10.1061/9780784485293.018",
+      "url": "https://doi.org/10.1061/9780784485293.018",
+      "verified": "crossref"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+import {readFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const pub=JSON.parse(await readFile('src/data/publications.json','utf8')).published;
+const projects=JSON.parse(await readFile('src/data/projects.json','utf8')).projects;
+const rel=JSON.parse(await readFile('src/data/relations.json','utf8'));
+const html=await readFile('dist/index.html','utf8');
+assert.equal(pub.length,15);assert.equal(pub.filter(p=>p.type==='journal-article').length,5);assert.equal(pub.filter(p=>p.type==='conference-paper').length,10);
+assert(pub.every(p=>p.verified==='crossref' && p.doi && p.url===`https://doi.org/${p.doi}`));
+assert(projects.every(p=>p.publicDisclosureApproved===true));
+// 2026-11-29: projects are synced from the workspace shared/projects.json (public records only), each naming its approval source.
+assert(projects.every(p=>typeof p.approvalSource==='string'&&p.approvalSource.length>=12),'Every project needs an approval source');
+assert(rel.projectPrograms.every(r=>projects.some(p=>p.id===r.project)),'Relation to unknown project');
+const internal=/(audiobot|contra-?view|monoguard|safebot|autolook4d|egocon|consafestream|mpc-lps|forecite|drawcount|crowdsafe|scanselect|changequant|sitewise|h2la)/i;
+assert(!internal.test(JSON.stringify(projects))&&!internal.test(html),'Internal study name in public data or HTML');
+const stations=JSON.parse(await readFile('src/data/stations.json','utf8')).stations;
+assert(stations.length>=4&&stations.length<=5,'Expected four or five twin stations');
+assert(stations.every(s=>Object.keys(s).every(k=>['id','anchor','short','title','programs','scene'].includes(k))),'Stations must not carry project content');
+for(const s of stations) assert(html.includes(`id="station-${s.id}"`),`Missing station panel: ${s.id}`);
+assert(!/data-direction|system-ac|ivory/i.test(html),'Old design direction leaked into the page');
+for(const p of pub) assert(html.includes(p.doi),`Missing publication DOI: ${p.id}`);
+console.log(`15 confirmed records (5 journal, 10 conference); ${stations.length} twin stations without project content; ${projects.length} project records, each with an approval source; no internal study names.`);

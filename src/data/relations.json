@@ -1,0 +1,177 @@
+{
+  "note": "Normalized relationships between programs, projects and papers, by stable ID. Nothing is duplicated: a paper may support several projects, a project may contribute to several programs, and a paper may belong to a program without belonging to any project. Only confirmed, public records may be referenced; the build fails on an unknown ID.",
+  "programRecords": [
+    {
+      "program": "hip",
+      "record": "j5-buildings-2026-head-injury"
+    },
+    {
+      "program": "osha",
+      "record": "j5-buildings-2026-head-injury"
+    },
+    {
+      "program": "cvi",
+      "record": "j4-ieeeaccess-2026-prompt-to-protection"
+    },
+    {
+      "program": "hai",
+      "record": "j4-ieeeaccess-2026-prompt-to-protection"
+    },
+    {
+      "program": "cdi",
+      "record": "j4-ieeeaccess-2026-prompt-to-protection"
+    },
+    {
+      "program": "fpi",
+      "record": "j3-aei-2025-meet2mitigate"
+    },
+    {
+      "program": "cdi",
+      "record": "j3-aei-2025-meet2mitigate"
+    },
+    {
+      "program": "hai",
+      "record": "j2-caee-2024-chatgpt-education"
+    },
+    {
+      "program": "hai",
+      "record": "j1-sustainability-2023-chatgpt-hazard"
+    },
+    {
+      "program": "cdi",
+      "record": "j1-sustainability-2023-chatgpt-hazard"
+    },
+    {
+      "program": "cvi",
+      "record": "c10-crc2026-object-detectors"
+    },
+    {
+      "program": "hai",
+      "record": "c9-crc2026-youtube-chatgpt-chptd"
+    },
+    {
+      "program": "cdi",
+      "record": "c9-crc2026-youtube-chatgpt-chptd"
+    },
+    {
+      "program": "hip",
+      "record": "c8-crc2026-head-protection"
+    },
+    {
+      "program": "cvi",
+      "record": "c7-crc2026-neural-networks-bim"
+    },
+    {
+      "program": "osha",
+      "record": "c6-crc2026-incident-classification"
+    },
+    {
+      "program": "car",
+      "record": "c5-crc2024-ai-robotics-review"
+    },
+    {
+      "program": "hai",
+      "record": "c3-crc2024-mental-fatigue"
+    }
+  ],
+  "projectPrograms": [
+    {
+      "project": "severe-injury-intelligence",
+      "program": "osha"
+    },
+    {
+      "project": "severe-injury-intelligence",
+      "program": "hip"
+    },
+    {
+      "project": "phasera",
+      "program": "fpi"
+    },
+    {
+      "project": "phasera",
+      "program": "cdi"
+    },
+    {
+      "project": "keepout-simulation",
+      "program": "car"
+    },
+    {
+      "project": "keepout-simulation",
+      "program": "hai"
+    },
+    {
+      "project": "training-simulator",
+      "program": "hai"
+    },
+    {
+      "project": "training-simulator",
+      "program": "cdi"
+    },
+    {
+      "project": "multi-view-progress-monitoring",
+      "program": "cvi"
+    },
+    {
+      "project": "multi-view-progress-monitoring",
+      "program": "fpi"
+    },
+    {
+      "project": "floor-opening-perception",
+      "program": "cvi"
+    },
+    {
+      "project": "floor-opening-perception",
+      "program": "car"
+    },
+    {
+      "project": "lunar-robotic-construction",
+      "program": "car"
+    },
+    {
+      "project": "safety-motion-studio",
+      "program": "hai"
+    },
+    {
+      "project": "safety-motion-studio",
+      "program": "cdi"
+    },
+    {
+      "project": "simready-construction-world",
+      "program": "car"
+    },
+    {
+      "project": "simready-construction-world",
+      "program": "cvi"
+    },
+    {
+      "project": "bim-guided-inspection",
+      "program": "fpi"
+    },
+    {
+      "project": "bim-guided-inspection",
+      "program": "car"
+    },
+    {
+      "project": "head-injury-research",
+      "program": "hip"
+    },
+    {
+      "project": "head-injury-research",
+      "program": "osha"
+    },
+    {
+      "project": "sitesplat3dgs",
+      "program": "cvi"
+    }
+  ],
+  "projectRecords": [
+    {
+      "project": "head-injury-research",
+      "record": "j5-buildings-2026-head-injury"
+    },
+    {
+      "project": "head-injury-research",
+      "record": "c8-crc2026-head-protection"
+    }
+  ]
+}
