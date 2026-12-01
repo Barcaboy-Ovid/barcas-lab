@@ -142,7 +142,7 @@ const pauseIcons ='<svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><
         <span>BARCAS</span><span class="brand-sub">/ RESEARCH VISION</span>
       </a>
       <nav class="nav-menu" id="site-nav" aria-label="Primary navigation">
-        <a href="#vision">Vision</a><a href="#projects">Projects</a><a href="#publications">Publications</a><a href="#about">About</a>
+        <a href="#vision">Vision</a><a href="#projects">Projects</a><a href="#publications">Publications</a><a href="#about">About</a><a class="nav-extra" href={`${base}play/spot-the-hazard/`}><svg class="play-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg><span>Play<span class="nx-long">: Spot the Hazard</span></span></a>
       </nav>
       <div class="nav-actions">
         <!-- role="switch": on = light theme. Dark is the default. -->
@@ -151,6 +151,7 @@ const pauseIcons ='<svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><
           <svg class="tt-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.2 12.3A6.8 6.8 0 0 1 7.7 3.8a.5.5 0 0 0-.7-.6 7.8 7.8 0 1 0 9.8 9.8.5.5 0 0 0-.6-.7Z" fill="currentColor"/></svg>
           <svg class="tt-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="currentColor"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
         </button>
+        <a class="header-contact header-play" href={`${base}play/spot-the-hazard/`} title="Spot the Hazard, a small jobsite game"><svg class="play-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg>Play</a>
         <a class="header-contact" href={`mailto:${me.email}`}>Get in touch ↗</a>
         <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false"><span></span><span></span></button>
       </div>
